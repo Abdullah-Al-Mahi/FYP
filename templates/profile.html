@@ -1,0 +1,53 @@
+{% extends "base.html" %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-lg-8 mt-4">
+        <div class="card shadow border-0 rounded-4">
+            <div class="card-header bg-dark text-white text-center rounded-top-4 py-3">
+                <h3 class="mb-0"><i class="fa-solid fa-user-pen me-2"></i> Update Expertise Profile</h3>
+            </div>
+            <div class="card-body p-4 p-md-5">
+                
+                <div class="alert alert-info border-0 rounded-3 mb-4 shadow-sm">
+                    <i class="fa-solid fa-circle-info me-2"></i> <strong>Note:</strong> A highly detailed profile helps our TF-IDF matching engine assign the most relevant academic papers to you.
+                </div>
+
+                <form method="POST">
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">
+                            <i class="fa-solid fa-microscope text-primary me-2"></i> Research Areas
+                        </label>
+                        <textarea name="research_areas" class="form-control border-light-subtle shadow-sm" rows="3" placeholder="e.g., Machine Learning, Natural Language Processing, Cyber Security..." required></textarea>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">
+                            <i class="fa-solid fa-tags text-success me-2"></i> Expertise Keywords
+                        </label>
+                        <textarea name="expertise_keywords" class="form-control border-light-subtle shadow-sm" rows="2" placeholder="e.g., Python, Neural Networks, Cryptography, Data Mining..." required></textarea>
+                        <div class="form-text text-muted small"><i class="fa-solid fa-arrow-turn-up fa-rotate-90 me-1"></i> Please separate keywords with commas.</div>
+                    </div>
+                    
+                    <div class="mb-4">
+                        <label class="form-label fw-bold text-secondary">
+                            <i class="fa-solid fa-address-card text-warning me-2"></i> Short Biography (Optional)
+                        </label>
+                        <textarea name="biography" class="form-control border-light-subtle shadow-sm" rows="4" placeholder="Briefly describe your academic background, current role, and notable publications..."></textarea>
+                    </div>
+                    
+                    <hr class="text-muted my-4">
+                    
+                    <div class="text-end">
+                        <button type="submit" class="btn btn-dark px-5 py-2 fw-bold shadow-sm">
+                            <i class="fa-solid fa-floppy-disk me-2"></i> Save Profile
+                        </button>
+                    </div>
+
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+{% endblock %}
