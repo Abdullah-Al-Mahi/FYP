@@ -1,49 +1,66 @@
 @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
 
-/* Strict 3-Color Theme */
 :root {
     --primary-navy: #1e293b;
     --accent-teal: #0ea5e9;
     --bg-slate: #f8fafc;
+    --text-dark: #0f172a;
+    --text-muted: #475569;
 }
 
 body {
     font-family: 'Inter', sans-serif !important;
     background-color: var(--bg-slate) !important;
-    /* Minimalist dot-grid background */
     background-image: radial-gradient(#cbd5e1 1px, transparent 1px);
     background-size: 24px 24px;
+    color: var(--text-dark);
+    font-size: 0.95rem;
+    font-weight: 400;
+    line-height: 1.6;
 }
 
-/* Sidebar Styling & Transitions */
-#sidebar {
-    background-color: var(--primary-navy) !important;
-    transition: transform 0.3s ease;
-    z-index: 1020;
+/* Typography Enhancements */
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
+    font-family: 'Inter', sans-serif !important;
+    color: var(--primary-navy);
+    letter-spacing: -0.3px;
 }
 
-.sidebar-collapsed {
-    transform: translateX(-100%);
+.text-muted, .text-secondary, .form-text {
+    color: var(--text-muted) !important;
 }
 
-#main-content {
-    transition: margin-left 0.3s ease;
+.small-text {
+    font-size: 0.9rem;
+    letter-spacing: 0.3px;
 }
 
-.main-expanded {
-    margin-left: 0 !important;
+/* Header / Nav Links */
+.sarm-nav-link {
+    color: var(--text-muted);
+    transition: all 0.2s ease-in-out;
 }
 
-/* Sidebar hover animations */
-.hover-effect {
-    transition: all 0.3s ease;
-    border-radius: 8px;
+.sarm-nav-link:hover {
+    color: var(--accent-teal);
 }
 
-.hover-effect:hover {
-    background-color: var(--accent-teal);
-    color: white !important;
-    transform: translateX(8px);
+.profile-link {
+    color: var(--primary-navy);
+}
+
+.profile-link:hover {
+    color: var(--accent-teal);
+}
+
+/* Buttons */
+.btn {
+    letter-spacing: 0.3px;
+    transition: all 0.2s ease-in-out;
+}
+
+.btn:hover {
+    transform: translateY(-2px);
 }
 
 /* Smooth fade-in animation */
@@ -64,4 +81,35 @@ body {
 .card {
     background-color: white !important;
     border: 1px solid rgba(0,0,0,0.05) !important;
+    border-radius: 12px !important;
+}
+
+/* Form Input Enhancements */
+.form-control {
+    border: 1.5px solid #e2e8f0 !important;
+    border-radius: 10px !important;
+    padding: 0.75rem 1rem !important;
+    transition: all 0.3s ease !important;
+}
+
+.form-control:focus {
+    border-color: var(--accent-teal) !important;
+    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1) !important;
+}
+
+.form-label {
+    font-weight: 600;
+    color: var(--primary-navy);
+    margin-bottom: 0.5rem;
+}
+
+/* Ensure the footer stays at the bottom */
+body {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+}
+
+#main-content {
+    flex: 1;
 }

@@ -1,35 +1,28 @@
 {% extends "base.html" %}
-
 {% block content %}
 <div class="row justify-content-center">
-    <div class="col-md-6 mt-5">
-        <div class="card shadow border-0 rounded-4">
-            <div class="card-header bg-primary text-white text-center rounded-top-4 py-3">
-                <h3 class="mb-0"><i class="fa-solid fa-lock me-2"></i> Reviewer Login</h3>
+    <div class="col-md-5">
+        <div class="card p-4 shadow-sm border-0 rounded-4">
+            <div class="text-center mb-4">
+                <div class="bg-light rounded-circle d-inline-flex p-3 mb-3">
+                    <i class="fa-solid fa-right-to-bracket fa-2x" style="color: var(--accent-teal);"></i>
+                </div>
+                <h3 class="fw-bold">Welcome Back</h3>
+                <p class="text-muted">Enter your credentials to access SARMS</p>
             </div>
-            <div class="card-body p-4">
-                <form method="POST">
-                    <div class="mb-3">
-                        <label class="form-label fw-bold text-secondary">Email Address</label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="fa-solid fa-envelope"></i></span>
-                            <input type="email" name="email" class="form-control" placeholder="name@example.com" required>
-                        </div>
-                    </div>
-                    
-                    <div class="mb-4">
-                        <label class="form-label fw-bold text-secondary">Password</label>
-                        <div class="input-group">
-                            <span class="input-group-text"><i class="fa-solid fa-key"></i></span>
-                            <input type="password" name="password" class="form-control" placeholder="Enter password" required>
-                        </div>
-                    </div>
-                    
-                    <button type="submit" class="btn btn-primary w-100 py-2 fw-bold shadow-sm">
-                        Login to Dashboard <i class="fa-solid fa-arrow-right ms-2"></i>
-                    </button>
-                </form>
-            </div>
+            
+            <form method="POST">
+                <div class="mb-3">
+                    <label class="form-label">Email Address</label>
+                    <input type="email" name="email" class="form-control" placeholder="name@university.edu" required>
+                </div>
+                <div class="mb-4">
+                    <label class="form-label">Password</label>
+                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
+                </div>
+                <button type="submit" class="btn btn-dark w-100 py-2 rounded-pill fw-bold" style="background-color: var(--primary-navy);">Login</button>
+            </form>
+            <p class="text-center mt-3 text-muted small">Don't have an account? <a href="/register" class="text-decoration-none" style="color: var(--accent-teal);">Register here</a></p>
         </div>
     </div>
 </div>
