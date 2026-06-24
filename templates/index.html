@@ -1,27 +1,54 @@
 {% extends "base.html" %}
 
 {% block content %}
-<div class="container mt-5">
-    <div class="row align-items-center justify-content-center">
-        <div class="col-lg-8 text-center bg-white p-5 rounded-4 shadow-sm border border-light">
-            
-            <i class="fa-solid fa-network-wired fa-4x text-primary mb-4"></i>
-            
-            <h1 class="display-5 fw-bold text-dark mb-3">Welcome to SARMS</h1>
-            
-            <p class="lead text-secondary mb-5 px-md-4">
-                The Smart Article Reviewer Matching System. We automate the peer-review assignment process using advanced TF-IDF text analysis to perfectly match academic articles with expert reviewers.
+<div class="container mt-4">
+    <div class="row align-items-center justify-content-center mb-5">
+        <div class="col-lg-9 text-center bg-white p-5 rounded-4 shadow-sm">
+            <i class="fa-solid fa-network-wired fa-4x mb-4" style="color: var(--accent-teal);"></i>
+            <h1 class="display-5 fw-bold text-dark mb-3">Intelligent Peer-Review Allocation</h1>
+            <p class="lead text-secondary mb-4 px-md-5">
+                SARMS eliminates the manual bottleneck of conference organization. Our system analyzes submission metadata and reviewer profiles to instantly generate highly accurate, data-driven assignments.
             </p>
-            
             <div class="d-grid gap-3 d-sm-flex justify-content-sm-center">
-                <a href="/register" class="btn btn-primary btn-lg px-4 gap-3 fw-bold shadow-sm">
+                <a href="/register" class="btn btn-dark btn-lg px-4 fw-bold shadow-sm" style="background-color: var(--primary-navy);">
                     <i class="fa-solid fa-user-plus me-2"></i> Join as Reviewer
                 </a>
                 <a href="/login" class="btn btn-outline-secondary btn-lg px-4 fw-bold shadow-sm bg-light">
                     <i class="fa-solid fa-right-to-bracket me-2"></i> Login to Dashboard
                 </a>
             </div>
-            
+        </div>
+    </div>
+
+    <div class="row g-4 mt-2">
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm rounded-4 p-4 text-center hover-effect" style="transition: transform 0.3s ease;">
+                <div class="mb-3">
+                    <i class="fa-solid fa-brain fa-3x" style="color: var(--accent-teal);"></i>
+                </div>
+                <h4 class="fw-bold">TF-IDF Matching</h4>
+                <p class="text-muted mb-0">Utilizes Term Frequency-Inverse Document Frequency to vectorize article metadata and reviewer expertise for deep semantic understanding.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm rounded-4 p-4 text-center hover-effect" style="transition: transform 0.3s ease;">
+                <div class="mb-3">
+                    <i class="fa-solid fa-bullseye fa-3x" style="color: var(--accent-teal);"></i>
+                </div>
+                <h4 class="fw-bold">Cosine Similarity</h4>
+                <p class="text-muted mb-0">Ranks recommended reviewers dynamically by calculating the precise mathematical angle between submission and expertise vectors.</p>
+            </div>
+        </div>
+        
+        <div class="col-md-4">
+            <div class="card h-100 shadow-sm rounded-4 p-4 text-center hover-effect" style="transition: transform 0.3s ease;">
+                <div class="mb-3">
+                    <i class="fa-solid fa-filter fa-3x" style="color: var(--accent-teal);"></i>
+                </div>
+                <h4 class="fw-bold">Threshold Filtering</h4>
+                <p class="text-muted mb-0">Ensures superior review quality by automatically eliminating low-relevance candidates through configurable similarity thresholds.</p>
+            </div>
         </div>
     </div>
 </div>
