@@ -1,0 +1,35 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container py-5">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="p-5 bg-white shadow-sm rounded-4 border">
+                <h2 class="fw-bold mb-4" style="font-family: 'Lexend', sans-serif;">Submit Article</h2>
+                
+                <form action="/submit" method="POST" enctype="multipart/form-data">
+                    <div class="mb-3">
+                        <label class="form-label">Article Title</label>
+                        <input type="text" name="title" class="form-control" required>
+                    </div>
+                    
+                    <div class="mb-3">
+                        <label class="form-label">Abstract</label>
+                        <textarea name="abstract" class="form-control" rows="5" required></textarea>
+                    </div>
+
+                    <div class="mb-4">
+                        <label class="form-label">Upload PDF</label>
+                        <input type="file" name="file" class="form-control" accept=".pdf" required>
+                    </div>
+
+                    <button type="submit" class="btn btn-dark w-100 py-3 rounded-pill fw-bold">
+                        SUBMIT ARTICLE
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+{% endblock %}

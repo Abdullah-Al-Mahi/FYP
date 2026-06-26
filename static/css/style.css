@@ -1,4 +1,6 @@
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap');
+
+@import url('https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=DM+Sans:wght@400;500;600&display=swap');
+
 
 :root {
     --primary-navy: #1e293b;
@@ -17,99 +19,123 @@ body {
     font-size: 0.95rem;
     font-weight: 400;
     line-height: 1.6;
-}
-
-/* Typography Enhancements */
-h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .h4 {
-    font-family: 'Inter', sans-serif !important;
-    color: var(--primary-navy);
-    letter-spacing: -0.3px;
-}
-
-.text-muted, .text-secondary, .form-text {
-    color: var(--text-muted) !important;
-}
-
-.small-text {
-    font-size: 0.9rem;
-    letter-spacing: 0.3px;
-}
-
-/* Header / Nav Links */
-.sarm-nav-link {
-    color: var(--text-muted);
-    transition: all 0.2s ease-in-out;
-}
-
-.sarm-nav-link:hover {
-    color: var(--accent-teal);
-}
-
-.profile-link {
-    color: var(--primary-navy);
-}
-
-.profile-link:hover {
-    color: var(--accent-teal);
-}
-
-/* Buttons */
-.btn {
-    letter-spacing: 0.3px;
-    transition: all 0.2s ease-in-out;
-}
-
-.btn:hover {
-    transform: translateY(-2px);
-}
-
-/* Smooth fade-in animation */
-.fade-in {
-    animation: fadeInAnimation 0.6s ease-in forwards;
-    opacity: 0;
-    transform: translateY(15px);
-}
-
-@keyframes fadeInAnimation {
-    to {
-        opacity: 1;
-        transform: translateY(0);
-    }
-}
-
-/* Uniform Card Styling */
-.card {
-    background-color: white !important;
-    border: 1px solid rgba(0,0,0,0.05) !important;
-    border-radius: 12px !important;
-}
-
-/* Form Input Enhancements */
-.form-control {
-    border: 1.5px solid #e2e8f0 !important;
-    border-radius: 10px !important;
-    padding: 0.75rem 1rem !important;
-    transition: all 0.3s ease !important;
-}
-
-.form-control:focus {
-    border-color: var(--accent-teal) !important;
-    box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1) !important;
-}
-
-.form-label {
-    font-weight: 600;
-    color: var(--primary-navy);
-    margin-bottom: 0.5rem;
-}
-
-/* Ensure the footer stays at the bottom */
-body {
     display: flex;
     flex-direction: column;
     min-height: 100vh;
 }
 
-#main-content {
-    flex: 1;
+#main-content { flex: 1; }
+section { padding: 80px 0; }
+
+/* Headers using the new font */
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: 'Sora', sans-serif !important;
+}
+body {
+  font-family: 'DM Sans', sans-serif !important;
+}
+
+
+
+/* Gradient logic */
+.text-gradient {
+    background: linear-gradient(90deg, #0ea5e9, #6366f1) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-weight: 900 !important;
+}
+
+/* Hero Header Specifics */
+.display-3 {
+    font-size: clamp(2.5rem, 4vw, 3.5rem) !important;
+    line-height: 1.1 !important;
+}
+
+/* Premium Gradient Effect */
+.text-gradient {
+    background: linear-gradient(90deg, #0ea5e9, #6366f1) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    font-weight: 900 !important;
+}
+
+/* Premium Gradient Effect */
+.text-gradient {
+    background: linear-gradient(90deg, #0ea5e9, #6366f1) !important;
+    -webkit-background-clip: text !important;
+    -webkit-text-fill-color: transparent !important;
+    display: inline-block !important;
+    font-weight: 800 !important;
+}
+
+/* Navbar & Links */
+.sarm-nav-link { color: var(--text-muted); transition: all 0.2s ease-in-out; }
+.sarm-nav-link:hover { color: var(--accent-teal); }
+.profile-link { color: var(--primary-navy); }
+.profile-link:hover { color: var(--accent-teal); }
+
+/* Buttons */
+.btn { letter-spacing: 0.3px; transition: all 0.4s ease; }
+.btn:hover { transform: translateY(-2px); }
+
+/* Cards & Forms */
+.card { background-color: white !important; border: 1px solid rgba(0,0,0,0.05) !important; border-radius: 12px !important; }
+.feature-card { transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1) !important; border: 1px solid rgba(0,0,0,0.05) !important; background: white !important; }
+.feature-card:hover { transform: translateY(-10px); box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1) !important; border-color: var(--accent-teal) !important; }
+
+/* Feature Card Titles */
+.feature-card h3 {
+    font-size: 1.5rem !important;
+    text-transform: uppercase !important;
+    letter-spacing: -0.5px !important;
+    color: var(--primary-navy) !important;
+    font-weight: 800 !important;
+}
+
+.form-control { border: 1.5px solid #e2e8f0 !important; border-radius: 10px !important; padding: 0.75rem 1rem !important; transition: all 0.3s ease !important; }
+.form-control:focus { border-color: var(--accent-teal) !important; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.1) !important; }
+.form-label { font-weight: 600; color: var(--primary-navy); margin-bottom: 0.5rem; }
+
+/* Animations */
+.fade-in { animation: fadeInAnimation 0.6s ease-in forwards; opacity: 0; }
+.hero-content-animate { animation: fadeInUp 1.2s cubic-bezier(0.16, 1, 0.3, 1) forwards !important; opacity: 0; }
+.stagger-animate { opacity: 0; animation: fadeInUp 1s ease forwards; }
+
+@keyframes fadeInAnimation { to { opacity: 1; transform: translateY(0); } }
+@keyframes fadeInUp { from { opacity: 0; transform: translateY(40px); } to { opacity: 1; transform: translateY(0); } }
+
+.btn {
+    font-family: 'Lexend', sans-serif !important;
+    text-transform: uppercase !important;
+    letter-spacing: 0.5px !important;
+    transition: all 0.4s ease !important;
+}
+
+.btn:hover {
+    transform: translateY(-3px) scale(1.02) !important;
+}
+
+/* Responsive Adjustments */
+@media (max-width: 768px) {
+    /* Reduce hero header size on mobile */
+    h1 {
+        font-size: 1.8rem !important;
+    }
+    /* Add padding to the container so content doesn't hit screen edges */
+    .container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    /* Ensure cards stack neatly */
+    .feature-card {
+        margin-bottom: 20px;
+    }
+}
+
+@media (max-width: 576px) {
+    /* Further reduction for small phones */
+    h1 {
+        font-size: 1.5rem !important;
+    }
 }
