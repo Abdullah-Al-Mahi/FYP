@@ -1,29 +1,222 @@
 {% extends "base.html" %}
 {% block content %}
-<div class="row justify-content-center">
-    <div class="col-md-5">
-        <div class="card p-4 shadow-sm border-0 rounded-4">
-            <div class="text-center mb-4">
-                <div class="bg-light rounded-circle d-inline-flex p-3 mb-3">
-                    <i class="fa-solid fa-right-to-bracket fa-2x" style="color: var(--accent-teal);"></i>
-                </div>
-                <h3 class="fw-bold">Welcome Back</h3>
-                <p class="text-muted">Enter your credentials to access SARMS</p>
-            </div>
-            
-            <form method="POST">
-                <div class="mb-3">
-                    <label class="form-label">Email Address</label>
-                    <input type="email" name="email" class="form-control" placeholder="name@university.edu" required>
-                </div>
-                <div class="mb-4">
-                    <label class="form-label">Password</label>
-                    <input type="password" name="password" class="form-control" placeholder="••••••••" required>
-                </div>
-                <button type="submit" class="btn btn-dark w-100 py-2 rounded-pill fw-bold" style="background-color: var(--primary-navy);">Login</button>
-            </form>
-            <p class="text-center mt-3 text-muted small">Don't have an account? <a href="/register" class="text-decoration-none" style="color: var(--accent-teal);">Register here</a></p>
+
+<div class="row justify-content-center mt-4">
+  <div class="col-md-5">
+    <div class="card border-0 shadow-sm" style="border-radius:20px;">
+      <div class="card-body p-5">
+
+        <!-- Logo -->
+        <div class="text-center mb-4">
+          <span class="d-inline-flex align-items-center justify-content-center rounded-2 mb-3"
+                style="width:48px;height:48px;background:var(--grad-glow);">
+            <i class="fa-solid fa-network-wired" style="color:#fff;font-size:1.1rem;"></i>
+          </span>
+          <h4 class="fw-bold mb-0" style="font-family:'Sora',sans-serif;">Welcome back</h4>
+          <p style="color:var(--text-muted);font-size:0.88rem;" class="mt-1">
+            Sign in to your SARMS account
+          </p>
         </div>
+
+        <!-- Role Toggle -->
+        <div class="mb-4 p-1 rounded-3 d-flex"
+             style="background:#f1f5f9;gap:4px;">
+          <button type="button" id="btnReviewer"
+                  onclick="switchRole('reviewer')"
+                  class="btn w-50 fw-semibold rounded-2 role-toggle-btn active-toggle"
+                  style="font-size:0.88rem;font-family:'Sora',sans-serif;border:none;
+                         transition: all 0.3s ease;">
+            <i class="fa-solid fa-user me-2"></i>Reviewer
+          </button>
+          <button type="button" id="btnAdmin"
+                  onclick="switchRole('admin')"
+                  class="btn w-50 fw-semibold rounded-2 role-toggle-btn"
+                  style="font-size:0.88rem;font-family:'Sora',sans-serif;border:none;
+                         background:transparent;color:var(--text-muted);
+                         transition: all 0.3s ease;">
+            <i class="fa-solid fa-shield-halved me-2"></i>Admin
+          </button>
+        </div>
+
+        <!-- Role indicator strip -->
+        <div id="roleStrip" class="mb-4 px-3 py-2 rounded-3"
+             style="background:rgba(6,182,212,0.08);
+                    border:1px solid rgba(6,182,212,0.2);
+                    font-size:0.82rem;color:#0891b2;
+                    transition: all 0.4s ease;">
+          <i id="roleStripIcon" class="fa-solid fa-circle-user me-2"></i>
+          <span id="roleStripText">Signing in as <strong>Reviewer</strong></span>
+        </div>
+
+        <!-- Login Form -->
+        <form method="POST" action="/login">
+          <input type="hidden" name="role_hint" id="roleHint" value="reviewer">
+
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="email" name="email" class="form-control"
+                   placeholder="name@university.edu" required
+                   value="{{ request.form.get('email', '') if request.form else '' }}">
+          </div>
+
+          <div class="mb-4">
+            <label class="form-label">Password</label>
+            <div class="position-relative">
+              <input type="password" name="password" id="passwordField"
+                     class="form-control" placeholder="••••••••" required
+                     style="padding-right:44px;">
+              <button type="button"
+                      onclick="togglePassword()"
+                      id="eyeBtn"
+                      style="position:absolute;right:12px;top:50%;
+                             transform:translateY(-50%);
+                             background:none;border:none;
+                             color:var(--text-muted);cursor:pointer;
+                             padding:4px 6px;border-radius:6px;
+                             transition:color 0.2s ease, background 0.2s ease;"
+                      onmouseenter="this.style.color='var(--accent-cyan)';
+                                    this.style.background='rgba(6,182,212,0.08)'"
+                      onmouseleave="this.style.color='var(--text-muted)';
+                                    this.style.background='none'">
+                <i class="fa-solid fa-eye" id="eyeIcon"
+                   style="font-size:0.95rem;"></i>
+              </button>
+            </div>
+          </div>
+
+          <button type="submit" id="submitBtn"
+                  class="btn w-100 py-2 fw-bold rounded-pill"
+                  style="background:var(--grad-glow);color:#fff;
+                         font-family:'Sora',sans-serif;font-size:0.95rem;
+                         transition:all 0.3s ease;
+                         box-shadow:0 4px 15px rgba(6,182,212,0.3);">
+            <i class="fa-solid fa-right-to-bracket me-2"></i>
+            <span id="submitBtnText">Sign In as Reviewer</span>
+          </button>
+        </form>
+
+        <p class="text-center mt-4 mb-0"
+           style="font-size:0.85rem;color:var(--text-muted);">
+          Don't have an account?
+          <a href="/register"
+             style="color:var(--accent-cyan);text-decoration:none;font-weight:600;">
+            Register here
+          </a>
+        </p>
+
+      </div>
     </div>
+  </div>
 </div>
+
+<style>
+  .active-toggle {
+    background: #fff !important;
+    color: var(--primary-navy) !important;
+    box-shadow: 0 1px 4px rgba(0,0,0,0.10) !important;
+  }
+  .inactive-toggle {
+    background: transparent !important;
+    color: var(--text-muted) !important;
+    box-shadow: none !important;
+  }
+
+  /* Eye blink animation */
+  @keyframes eyeBlink {
+    0%   { transform: scaleY(1);    opacity: 1; }
+    40%  { transform: scaleY(0.05); opacity: 0.3; }
+    100% { transform: scaleY(1);    opacity: 1; }
+  }
+  .eye-blink {
+    animation: eyeBlink 0.35s ease forwards;
+    display: inline-block;
+  }
+
+  /* Strip slide animation */
+  @keyframes stripSlide {
+    0%   { opacity: 0; transform: translateY(-6px); }
+    100% { opacity: 1; transform: translateY(0); }
+  }
+  .strip-transition {
+    animation: stripSlide 0.35s ease forwards;
+  }
+
+  /* Submit button hover */
+  #submitBtn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(6,182,212,0.4) !important;
+  }
+</style>
+
+<script>
+  function switchRole(role) {
+    const isAdmin = role === 'admin';
+
+    document.getElementById('roleHint').value = role;
+
+    const btnReviewer = document.getElementById('btnReviewer');
+    const btnAdmin    = document.getElementById('btnAdmin');
+
+    if (isAdmin) {
+      btnAdmin.className    = 'btn w-50 fw-semibold rounded-2 role-toggle-btn active-toggle';
+      btnReviewer.className = 'btn w-50 fw-semibold rounded-2 role-toggle-btn inactive-toggle';
+    } else {
+      btnReviewer.className = 'btn w-50 fw-semibold rounded-2 role-toggle-btn active-toggle';
+      btnAdmin.className    = 'btn w-50 fw-semibold rounded-2 role-toggle-btn inactive-toggle';
+    }
+
+    const strip     = document.getElementById('roleStrip');
+    const stripText = document.getElementById('roleStripText');
+    const stripIcon = document.getElementById('roleStripIcon');
+
+    strip.classList.remove('strip-transition');
+    void strip.offsetWidth;
+    strip.classList.add('strip-transition');
+
+    if (isAdmin) {
+      strip.style.background = 'rgba(124,58,237,0.08)';
+      strip.style.border     = '1px solid rgba(124,58,237,0.2)';
+      strip.style.color      = '#6d28d9';
+      stripIcon.className    = 'fa-solid fa-shield-halved me-2';
+      stripText.innerHTML    = 'Signing in as <strong>Administrator</strong>';
+      document.getElementById('submitBtn').style.background =
+        'linear-gradient(135deg, #7c3aed, #4f46e5)';
+      document.getElementById('submitBtn').style.boxShadow =
+        '0 4px 15px rgba(124,58,237,0.35)';
+    } else {
+      strip.style.background = 'rgba(6,182,212,0.08)';
+      strip.style.border     = '1px solid rgba(6,182,212,0.2)';
+      strip.style.color      = '#0891b2';
+      stripIcon.className    = 'fa-solid fa-circle-user me-2';
+      stripText.innerHTML    = 'Signing in as <strong>Reviewer</strong>';
+      document.getElementById('submitBtn').style.background =
+        'var(--grad-glow)';
+      document.getElementById('submitBtn').style.boxShadow =
+        '0 4px 15px rgba(6,182,212,0.3)';
+    }
+
+    document.getElementById('submitBtnText').textContent =
+      isAdmin ? 'Sign In as Admin' : 'Sign In as Reviewer';
+  }
+
+  function togglePassword() {
+    const field = document.getElementById('passwordField');
+    const icon  = document.getElementById('eyeIcon');
+
+    // Remove class to reset animation
+    icon.classList.remove('eye-blink');
+
+    // Force browser to register the removal before re-adding
+    void icon.offsetWidth;
+
+    if (field.type === 'password') {
+      field.type     = 'text';
+      icon.className = 'fa-solid fa-eye-slash eye-blink';
+    } else {
+      field.type     = 'password';
+      icon.className = 'fa-solid fa-eye eye-blink';
+    }
+  }
+</script>
+
 {% endblock %}

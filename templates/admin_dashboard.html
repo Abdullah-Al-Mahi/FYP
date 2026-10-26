@@ -1,0 +1,879 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-header mt-4">
+    <div>
+        <p class="section-eyebrow mb-1">Programme Chair</p>
+        <h2 class="fw-bold mb-0">Admin Dashboard</h2>
+    </div>
+
+    <span class="score-badge role-badge-admin px-3 py-2"
+          style="font-size:0.85rem;">
+        <i class="fa-solid fa-shield-halved me-1"></i>
+        Administrator
+    </span>
+</div>
+
+<!-- ========== KPI CARDS ========== -->
+<div class="row g-3 mb-4">
+
+    <div class="col-6 col-md-3">
+        <div class="sarms-kpi-card text-center">
+            <div class="admin-kpi-number"
+                 style="color:var(--primary-navy);">
+                {{ total_articles | default(0) }}
+            </div>
+            <p class="mb-0 mt-1 admin-kpi-label">
+                Total Articles
+            </p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="sarms-kpi-card text-center">
+            <div class="admin-kpi-number"
+                 style="color:var(--accent-cyan);">
+                {{ total_reviewers | default(0) }}
+            </div>
+            <p class="mb-0 mt-1 admin-kpi-label">
+                Registered Reviewers
+            </p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="sarms-kpi-card text-center">
+            <div class="admin-kpi-number"
+                 style="color:var(--accent-amber);">
+                {{ pending_count | default(0) }}
+            </div>
+            <p class="mb-0 mt-1 admin-kpi-label">
+                Pending Assignments
+            </p>
+        </div>
+    </div>
+
+    <div class="col-6 col-md-3">
+        <div class="sarms-kpi-card text-center">
+            <div class="admin-kpi-number"
+                 style="color:var(--accent-emerald);">
+                {{ confirmed_count | default(0) }}
+            </div>
+            <p class="mb-0 mt-1 admin-kpi-label">
+                Confirmed Assignments
+            </p>
+        </div>
+    </div>
+
+</div>
+
+<!-- ========== SIMILARITY THRESHOLD ========== -->
+<div class="card border-0 shadow-sm mb-4">
+    <div class="card-body p-4">
+
+        <h6 class="fw-bold mb-3"
+            style="font-family:'Sora',sans-serif;">
+            <i class="fa-solid fa-sliders me-2"
+               style="color:var(--accent-violet);"></i>
+            Similarity Threshold
+        </h6>
+
+        <form method="POST"
+              action="/admin/set_threshold"
+              class="row align-items-center g-3">
+
+            <div class="col-md-8">
+                <label for="thresholdRange"
+                       class="form-label mb-1">
+                    Filter out reviewers below this cosine similarity score
+                </label>
+
+                <div class="d-flex align-items-center gap-3">
+                    <input type="range"
+                           name="threshold"
+                           id="thresholdRange"
+                           min="0"
+                           max="1"
+                           step="0.05"
+                           value="{{ threshold | default(0.25) }}"
+                           class="form-range flex-grow-1"
+                           oninput="document.getElementById('thresholdVal').textContent = Number(this.value).toFixed(2)">
+
+                    <span id="thresholdVal"
+                          style="font-family:'Sora',sans-serif;
+                                 font-size:1.4rem;
+                                 font-weight:800;
+                                 color:var(--accent-violet);
+                                 min-width:55px;
+                                 text-align:right;">
+                        {{ "%.2f"|format(threshold | default(0.25)) }}
+                    </span>
+                </div>
+
+                <p class="mb-0 mt-2"
+                   style="font-size:0.78rem;
+                          color:var(--text-muted);">
+                    Higher thresholds produce fewer, more strictly
+                    filtered reviewer recommendations.
+                </p>
+            </div>
+
+            <div class="col-md-4">
+                <button type="submit"
+                        class="btn btn-brand w-100">
+                    <i class="fa-solid fa-floppy-disk me-2"></i>
+                    Save Threshold
+                </button>
+            </div>
+
+        </form>
+    </div>
+</div>
+
+<!-- ========== ARTICLE MANAGEMENT ========== -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-bottom
+                d-flex align-items-center
+                justify-content-between py-3 px-4">
+
+        <div class="d-flex align-items-center gap-2">
+            <h6 class="mb-0 fw-bold"
+                style="font-family:'Sora',sans-serif;">
+                <i class="fa-solid fa-file-lines me-2"
+                   style="color:var(--accent-cyan);"></i>
+                All Articles
+            </h6>
+
+            <span class="admin-count-badge">
+                {{ total_articles | default(0) }}
+            </span>
+        </div>
+
+        <a href="/admin/articles"
+           class="btn btn-sm btn-brand">
+            <i class="fa-solid fa-plus me-1"></i>
+            Add Article
+        </a>
+    </div>
+
+    {% if articles %}
+
+    <!-- SEARCH AND FILTER CONTROLS -->
+    <div class="admin-filter-bar">
+        <div class="row g-3 align-items-center">
+
+            <div class="col-lg-6">
+                <div class="admin-search-wrap">
+                    <i class="fa-solid fa-magnifying-glass
+                              admin-search-icon"></i>
+
+                    <input type="search"
+                           id="articleSearch"
+                           class="form-control admin-search-input"
+                           placeholder="Search title or keywords..."
+                           aria-label="Search articles"
+                           autocomplete="off">
+                </div>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <select id="articleStatus"
+                        class="form-select"
+                        aria-label="Filter articles by status">
+                    <option value="all">All Statuses</option>
+                    <option value="assigned">Assigned</option>
+                    <option value="unmatched">Unmatched</option>
+                </select>
+            </div>
+
+            <div class="col-sm-6 col-lg-3">
+                <button type="button"
+                        id="resetArticleFilters"
+                        class="btn admin-reset-btn w-100">
+                    <i class="fa-solid fa-rotate-left me-1"></i>
+                    Reset Filters
+                </button>
+            </div>
+
+        </div>
+
+        <div class="d-flex justify-content-between
+                    align-items-center flex-wrap gap-2 mt-3">
+
+            <span id="articleResultCount"
+                  class="admin-results-text"
+                  aria-live="polite">
+                Showing {{ total_articles | default(0) }} articles
+            </span>
+
+            <span class="admin-results-text">
+                <i class="fa-solid fa-circle-info me-1"></i>
+                Search and filters apply instantly
+            </span>
+        </div>
+    </div>
+
+    <!-- ARTICLE TABLE -->
+    <div class="table-responsive">
+        <table class="sarms-table"
+               id="adminArticlesTable">
+
+            <thead>
+                <tr>
+                    <th>#</th>
+                    <th>Title</th>
+                    <th>Keywords</th>
+                    <th>Date Added</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                </tr>
+            </thead>
+
+            <tbody id="articleTableBody">
+
+                {% for article in articles %}
+                <tr class="admin-article-row"
+                    data-search="{{ (article.title ~ ' ' ~ article.keywords)|lower }}"
+                    data-status="{% if article.assigned %}assigned{% else %}unmatched{% endif %}">
+
+                    <td style="color:var(--text-light);">
+                        {{ article.id }}
+                    </td>
+
+                    <td class="fw-semibold"
+                        style="color:var(--primary-navy);
+                               min-width:210px;
+                               max-width:300px;">
+                        {{ article.title }}
+                    </td>
+
+                    <td style="color:var(--text-muted);
+                               font-size:0.85rem;
+                               min-width:150px;
+                               max-width:230px;">
+                        {{ article.keywords[:60] }}
+                        {% if article.keywords|length > 60 %}…{% endif %}
+                    </td>
+
+                    <td style="color:var(--text-muted);
+                               font-size:0.85rem;
+                               white-space:nowrap;">
+                        {{ article.submission_date or '—' }}
+                    </td>
+
+                    <td>
+                        {% if article.assigned %}
+                            <span class="score-badge score-high">
+                                Assigned
+                            </span>
+                        {% else %}
+                            <span class="score-badge score-medium">
+                                Unmatched
+                            </span>
+                        {% endif %}
+                    </td>
+
+                    <td>
+                        <a href="/admin/match/{{ article.id }}"
+                           class="btn btn-sm rounded-pill px-3 fw-semibold admin-match-btn">
+                            <i class="fa-solid fa-wand-magic-sparkles me-1"></i>
+                            Run Matching
+                        </a>
+                    </td>
+
+                </tr>
+                {% endfor %}
+
+            </tbody>
+        </table>
+    </div>
+
+    <!-- EMPTY SEARCH RESULT -->
+    <div id="articleNoResults"
+         class="text-center py-5"
+         style="display:none;">
+
+        <i class="fa-solid fa-magnifying-glass fa-2x mb-3"
+           style="color:var(--text-light);"></i>
+
+        <h6 class="fw-bold">No matching articles</h6>
+
+        <p class="mb-0"
+           style="color:var(--text-muted);font-size:0.88rem;">
+            Try another search term or reset your filters.
+        </p>
+    </div>
+
+    <!-- PAGINATION -->
+    <div class="admin-pagination-bar"
+         id="articlePaginationBar">
+
+        <span id="articlePageInfo"
+              class="admin-results-text">
+            Page 1
+        </span>
+
+        <div class="d-flex align-items-center gap-2">
+            <button type="button"
+                    id="articlePrevBtn"
+                    class="btn admin-page-btn">
+                <i class="fa-solid fa-chevron-left me-1"></i>
+                Previous
+            </button>
+
+            <span id="articlePageNumbers"
+                  class="d-flex gap-1"></span>
+
+            <button type="button"
+                    id="articleNextBtn"
+                    class="btn admin-page-btn">
+                Next
+                <i class="fa-solid fa-chevron-right ms-1"></i>
+            </button>
+        </div>
+    </div>
+
+    {% else %}
+
+    <!-- NO ARTICLES IN DATABASE -->
+    <div class="text-center py-5">
+        <i class="fa-solid fa-file-circle-plus fa-2x mb-3"
+           style="color:var(--text-light);"></i>
+
+        <p class="fw-semibold mb-1"
+           style="color:var(--text-muted);">
+            No articles uploaded yet.
+        </p>
+
+        <a href="/admin/articles"
+           class="btn btn-sm btn-brand mt-2">
+            <i class="fa-solid fa-plus me-1"></i>
+            Add First Article
+        </a>
+    </div>
+
+    {% endif %}
+</div>
+
+<!-- ========== QUICK ACTIONS ========== -->
+<div class="row g-3">
+
+    <!-- AUDIT LOG -->
+    <div class="col-md-6">
+        <a href="/admin/audit" class="text-decoration-none">
+
+            <div class="sarms-kpi-card d-flex align-items-center
+                        gap-3 p-3 admin-quick-action">
+
+                <span class="d-flex align-items-center
+                             justify-content-center rounded-2"
+                      style="width:40px;height:40px;
+                             background:rgba(6,182,212,0.1);
+                             flex-shrink:0;">
+                    <i class="fa-solid fa-scroll"
+                       style="color:var(--accent-cyan);"></i>
+                </span>
+
+                <div>
+                    <div class="fw-bold"
+                         style="font-family:'Sora',sans-serif;
+                                font-size:0.92rem;
+                                color:var(--primary-navy);">
+                        View Audit Log
+                    </div>
+
+                    <div style="font-size:0.8rem;
+                                color:var(--text-muted);">
+                        Full history of matching and override actions
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-chevron-right ms-auto"
+                   style="color:var(--text-light);"></i>
+            </div>
+        </a>
+    </div>
+
+    <!-- REPORT DROPDOWN -->
+    <div class="col-md-6">
+
+        <div class="dropdown w-100">
+
+            <button class="sarms-kpi-card
+                           d-flex align-items-center
+                           gap-3 p-3 w-100
+                           text-start border-0
+                           admin-quick-action"
+                    type="button"
+                    id="reportDownloadMenu"
+                    data-bs-toggle="dropdown"
+                    aria-expanded="false"
+                    aria-label="Download report, choose format">
+
+                <span class="d-flex align-items-center
+                             justify-content-center rounded-2"
+                      style="width:40px;height:40px;
+                             background:rgba(16,185,129,0.1);
+                             flex-shrink:0;">
+                    <i class="fa-solid fa-file-arrow-down"
+                       style="color:var(--accent-emerald);"></i>
+                </span>
+
+                <span class="flex-grow-1">
+                    <span class="d-block fw-bold"
+                          style="font-family:'Sora',sans-serif;
+                                 font-size:0.92rem;
+                                 color:var(--primary-navy);">
+                        Download Report
+                    </span>
+
+                    <span class="d-block"
+                          style="font-size:0.8rem;
+                                 color:var(--text-muted);">
+                        Choose PDF, Word, or CSV
+                    </span>
+                </span>
+
+                <i class="fa-solid fa-chevron-down"
+                   style="color:var(--text-light);"></i>
+            </button>
+
+            <ul class="dropdown-menu dropdown-menu-end
+                       shadow-sm border-0 rounded-3
+                       w-100 p-2"
+                aria-labelledby="reportDownloadMenu"
+                style="z-index:1050;">
+
+                <li>
+                    <a class="dropdown-item rounded-2 py-2"
+                       href="{{ url_for('download_report', format='pdf') }}">
+                        <i class="fa-solid fa-file-pdf me-2 text-danger"></i>
+                        Download PDF (.pdf)
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item rounded-2 py-2"
+                       href="{{ url_for('download_report', format='word') }}">
+                        <i class="fa-solid fa-file-word me-2"
+                           style="color:#2563eb;"></i>
+                        Download Word (.docx)
+                    </a>
+                </li>
+
+                <li>
+                    <a class="dropdown-item rounded-2 py-2"
+                       href="{{ url_for('download_report', format='csv') }}">
+                        <i class="fa-solid fa-file-csv me-2 text-success"></i>
+                        Download CSV (.csv)
+                    </a>
+                </li>
+
+            </ul>
+        </div>
+    </div>
+
+</div>
+
+<!-- ========== PAGE-SPECIFIC STYLES ========== -->
+<style>
+    .admin-kpi-number {
+        font-family: 'Sora', sans-serif;
+        font-size: 2.4rem;
+        font-weight: 800;
+        line-height: 1.3;
+    }
+
+    .admin-kpi-label {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .admin-count-badge {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 3px 10px;
+        border-radius: 100px;
+        background: rgba(6,182,212,0.1);
+        color: #0891b2;
+        font-family: 'Sora', sans-serif;
+        font-size: 0.76rem;
+        font-weight: 700;
+    }
+
+    .admin-filter-bar {
+        padding: 20px 24px 16px;
+        background: #fff;
+        border-bottom: 1px solid var(--border-subtle);
+    }
+
+    .admin-search-wrap {
+        position: relative;
+    }
+
+    .admin-search-icon {
+        position: absolute;
+        left: 15px;
+        top: 50%;
+        transform: translateY(-50%);
+        color: var(--text-light);
+        pointer-events: none;
+        z-index: 1;
+    }
+
+    .admin-search-input {
+        padding-left: 42px !important;
+    }
+
+    .admin-reset-btn {
+        background: #f1f5f9;
+        color: var(--text-muted);
+        border: 1px solid var(--border-subtle);
+        border-radius: 10px;
+        font-size: 0.85rem;
+        padding: 10px 14px;
+    }
+
+    .admin-reset-btn:hover {
+        color: var(--primary-navy);
+        background: #e2e8f0;
+    }
+
+    .admin-results-text {
+        color: var(--text-muted);
+        font-size: 0.8rem;
+    }
+
+    .admin-match-btn {
+        background: rgba(124,58,237,0.1);
+        color: var(--accent-violet);
+        font-size: 0.8rem;
+        white-space: nowrap;
+    }
+
+    .admin-match-btn:hover {
+        background: rgba(124,58,237,0.18);
+        color: var(--accent-violet);
+    }
+
+    .admin-pagination-bar {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 12px;
+        padding: 16px 24px;
+        border-top: 1px solid var(--border-subtle);
+        background: #fff;
+    }
+
+    .admin-page-btn {
+        border: 1px solid var(--border-subtle);
+        border-radius: 9px;
+        background: #fff;
+        color: var(--primary-navy);
+        font-size: 0.8rem;
+        padding: 7px 12px;
+    }
+
+    .admin-page-btn:hover:not(:disabled) {
+        background: rgba(6,182,212,0.08);
+        color: #0891b2;
+    }
+
+    .admin-page-btn:disabled {
+        opacity: 0.45;
+        cursor: not-allowed;
+    }
+
+    .admin-page-number {
+        border: 1px solid var(--border-subtle);
+        border-radius: 8px;
+        background: #fff;
+        color: var(--text-muted);
+        font-size: 0.8rem;
+        padding: 7px 11px;
+    }
+
+    .admin-page-number.active {
+        background: var(--grad-glow);
+        color: #fff;
+        border-color: transparent;
+    }
+
+    .admin-quick-action {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .admin-quick-action:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(12,26,46,0.08);
+    }
+
+    @media (max-width: 768px) {
+        .admin-filter-bar {
+            padding: 16px;
+        }
+
+        .admin-pagination-bar {
+            padding: 16px;
+        }
+
+        .admin-kpi-number {
+            font-size: 2rem;
+        }
+    }
+
+    @media (max-width: 480px) {
+        #articlePageNumbers {
+            display: none !important;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .admin-quick-action {
+            transition: none;
+        }
+    }
+</style>
+
+<!-- ========== ARTICLE SEARCH AND PAGINATION ========== -->
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+
+    const searchInput = document.getElementById("articleSearch");
+    const statusInput = document.getElementById("articleStatus");
+    const resetButton = document.getElementById("resetArticleFilters");
+
+    const table = document.getElementById("adminArticlesTable");
+    const noResults = document.getElementById("articleNoResults");
+
+    const resultCount = document.getElementById("articleResultCount");
+    const pageInfo = document.getElementById("articlePageInfo");
+    const pageNumbers = document.getElementById("articlePageNumbers");
+
+    const prevButton = document.getElementById("articlePrevBtn");
+    const nextButton = document.getElementById("articleNextBtn");
+    const paginationBar = document.getElementById("articlePaginationBar");
+
+    // Page may have no articles.
+    if (!table || !searchInput || !statusInput) {
+        return;
+    }
+
+    
+    const allRows = Array.from(
+    table.querySelectorAll(".admin-article-row")
+    );
+
+// Display the oldest article first instead of the newest.
+// This changes only the table display, not database IDs.
+    allRows.reverse();
+
+// Reorder the visible table rows and number them 1, 2, 3...
+    const tableBody = document.getElementById("articleTableBody");
+
+    allRows.forEach(function (row, index) {
+    row.cells[0].textContent = index + 1;
+    tableBody.appendChild(row);
+    });
+
+
+    const PAGE_SIZE = 10;
+    let currentPage = 1;
+
+    function normalize(text) {
+        return String(text || "").toLowerCase().trim();
+    }
+
+    function getFilteredRows() {
+        const searchTerm = normalize(searchInput.value);
+        const selectedStatus = statusInput.value;
+
+        return allRows.filter(function (row) {
+            const rowText = normalize(row.dataset.search);
+            const rowStatus = row.dataset.status;
+
+            const matchesText =
+                !searchTerm || rowText.includes(searchTerm);
+
+            const matchesStatus =
+                selectedStatus === "all" ||
+                rowStatus === selectedStatus;
+
+            return matchesText && matchesStatus;
+        });
+    }
+
+    function createPageButton(pageNumber) {
+        const button = document.createElement("button");
+
+        button.type = "button";
+        button.textContent = pageNumber;
+        button.className = "admin-page-number";
+
+        if (pageNumber === currentPage) {
+            button.classList.add("active");
+            button.setAttribute("aria-current", "page");
+        }
+
+        button.setAttribute(
+            "aria-label",
+            "Go to page " + pageNumber
+        );
+
+        button.addEventListener("click", function () {
+            currentPage = pageNumber;
+            renderTable();
+        });
+
+        return button;
+    }
+
+    function renderTable() {
+        const filteredRows = getFilteredRows();
+        const totalMatches = filteredRows.length;
+
+        const totalPages = Math.max(
+            1,
+            Math.ceil(totalMatches / PAGE_SIZE)
+        );
+
+        currentPage = Math.min(
+            Math.max(1, currentPage),
+            totalPages
+        );
+
+        const startIndex = (currentPage - 1) * PAGE_SIZE;
+        const visibleRows = filteredRows.slice(
+            startIndex,
+            startIndex + PAGE_SIZE
+        );
+
+        // Hide all rows.
+        allRows.forEach(function (row) {
+            row.hidden = true;
+            row.style.display = "none";
+        });
+
+        // Display only rows for the current page.
+        visibleRows.forEach(function (row) {
+            row.hidden = false;
+            row.style.display = "";
+        });
+
+        // Show the empty state when nothing matches.
+        if (noResults) {
+            noResults.style.display =
+                totalMatches === 0 ? "block" : "none";
+        }
+
+        if (table) {
+            table.style.display =
+                totalMatches === 0 ? "none" : "";
+        }
+
+        if (resultCount) {
+            resultCount.textContent =
+                totalMatches === 0
+                    ? "No matching articles"
+                    : "Showing " +
+                      (startIndex + 1) + "–" +
+                      Math.min(startIndex + PAGE_SIZE, totalMatches) +
+                      " of " + totalMatches + " articles";
+        }
+
+        if (pageInfo) {
+            pageInfo.textContent =
+                "Page " + currentPage + " of " + totalPages;
+        }
+
+        if (prevButton) {
+            prevButton.disabled = currentPage === 1;
+        }
+
+        if (nextButton) {
+            nextButton.disabled = currentPage >= totalPages;
+        }
+
+        if (paginationBar) {
+            paginationBar.style.display =
+                totalMatches === 0 ? "none" : "flex";
+        }
+
+        // Create clickable page numbers.
+        if (pageNumbers) {
+            pageNumbers.replaceChildren();
+
+            const firstPage = Math.max(1, currentPage - 2);
+            const lastPage = Math.min(
+                totalPages,
+                firstPage + 4
+            );
+            const adjustedFirst = Math.max(
+                1,
+                lastPage - 4
+            );
+
+            for (
+                let page = adjustedFirst;
+                page <= lastPage;
+                page++
+            ) {
+                pageNumbers.appendChild(
+                    createPageButton(page)
+                );
+            }
+        }
+    }
+
+    // Search while typing.
+    searchInput.addEventListener("input", function () {
+        currentPage = 1;
+        renderTable();
+    });
+
+    // Filter by assignment status.
+    statusInput.addEventListener("change", function () {
+        currentPage = 1;
+        renderTable();
+    });
+
+    // Clear search and status.
+    resetButton.addEventListener("click", function () {
+        searchInput.value = "";
+        statusInput.value = "all";
+        currentPage = 1;
+        renderTable();
+    });
+
+    prevButton.addEventListener("click", function () {
+        if (currentPage > 1) {
+            currentPage--;
+            renderTable();
+        }
+    });
+
+    nextButton.addEventListener("click", function () {
+        const totalPages = Math.ceil(
+            getFilteredRows().length / PAGE_SIZE
+        );
+
+        if (currentPage < totalPages) {
+            currentPage++;
+            renderTable();
+        }
+    });
+
+    // Initial table setup.
+    renderTable();
+
+});
+</script>
+
+{% endblock %}

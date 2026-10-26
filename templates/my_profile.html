@@ -1,0 +1,202 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header mt-4">
+  <div>
+    <p class="section-eyebrow mb-1">Reviewer Portal</p>
+    <h2 class="fw-bold mb-0">My Profile</h2>
+  </div>
+  <a href="/expertise" class="btn btn-sm rounded-pill px-4 fw-semibold"
+     style="background:rgba(124,58,237,0.1);color:var(--accent-violet);font-size:0.85rem;">
+    <i class="fa-solid fa-microscope me-1"></i> Research Expertise
+  </a>
+</div>
+
+<div class="row g-4">
+
+  <!-- LEFT: Photo + Name Card -->
+  <div class="col-lg-4">
+    <div class="card border-0 shadow-sm text-center p-4">
+
+      <!-- Profile Photo -->
+      <div class="mb-3 position-relative mx-auto"
+           style="width:120px;height:120px;">
+        {% if personal and personal.photo %}
+          <img src="{{ url_for('static', filename='uploads/' + personal.photo) }}"
+               alt="Profile Photo"
+               class="rounded-circle w-100 h-100"
+               style="object-fit:cover;border:3px solid var(--border-subtle);">
+        {% else %}
+          <div class="rounded-circle w-100 h-100 d-flex align-items-center justify-content-center"
+               style="background:var(--grad-glow);">
+            <i class="fa-solid fa-user" style="color:#fff;font-size:2.5rem;"></i>
+          </div>
+        {% endif %}
+      </div>
+
+      <h5 class="fw-bold mb-0" style="color:var(--primary-navy);">{{ user.name }}</h5>
+      <p class="mb-1 mt-1" style="font-size:0.85rem;color:var(--text-muted);">
+        {{ personal.position if personal and personal.position else 'Reviewer' }}
+      </p>
+      <p style="font-size:0.82rem;color:var(--text-light);">
+        {{ personal.institution if personal and personal.institution else 'Institution not set' }}
+      </p>
+
+      <span class="score-badge role-badge-reviewer mx-auto mt-1">
+        <i class="fa-solid fa-circle-check me-1"></i> Active Reviewer
+      </span>
+
+      <!-- Quick info -->
+      <div class="mt-4 text-start" style="font-size:0.85rem;">
+        <div class="d-flex align-items-center gap-2 mb-2" style="color:var(--text-muted);">
+          <i class="fa-solid fa-envelope" style="color:var(--accent-cyan);width:16px;"></i>
+          {{ user.email }}
+        </div>
+        {% if personal and personal.phone %}
+        <div class="d-flex align-items-center gap-2 mb-2" style="color:var(--text-muted);">
+          <i class="fa-solid fa-phone" style="color:var(--accent-cyan);width:16px;"></i>
+          {{ personal.phone }}
+        </div>
+        {% endif %}
+        {% if personal and personal.website %}
+        <div class="d-flex align-items-center gap-2 mb-2" style="color:var(--text-muted);">
+          <i class="fa-solid fa-globe" style="color:var(--accent-cyan);width:16px;"></i>
+          <a href="{{ personal.website }}" target="_blank"
+             style="color:var(--accent-cyan);text-decoration:none;">
+            {{ personal.website[:30] }}…
+          </a>
+        </div>
+        {% endif %}
+        {% if personal and personal.orcid %}
+        <div class="d-flex align-items-center gap-2" style="color:var(--text-muted);">
+          <i class="fa-solid fa-id-badge" style="color:var(--accent-cyan);width:16px;"></i>
+          ORCID: {{ personal.orcid }}
+        </div>
+        {% endif %}
+      </div>
+
+    </div>
+  </div>
+
+  <!-- RIGHT: Edit Form -->
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom py-3 px-4">
+        <h6 class="mb-0 fw-bold" style="font-family:'Sora',sans-serif;">
+          <i class="fa-solid fa-user-pen me-2" style="color:var(--accent-cyan);"></i>
+          Edit Personal Information
+        </h6>
+      </div>
+      <div class="card-body p-4">
+
+        <form method="POST" action="/my-profile" enctype="multipart/form-data">
+
+          <!-- Profile Photo Upload -->
+          <div class="mb-4">
+            <label class="form-label">Profile Photo</label>
+            <input type="file" name="photo" class="form-control"
+                   accept=".jpg,.jpeg,.png,.gif,.webp">
+            <div class="form-text" style="color:var(--text-light);">
+              JPG, PNG or WEBP. Max recommended size 2MB.
+            </div>
+          </div>
+
+          <hr style="border-color:var(--border-subtle);" class="my-4">
+
+          <!-- Name (read-only, from registration) -->
+          <div class="mb-3">
+            <label class="form-label">Full Name</label>
+            <input type="text" class="form-control"
+                   value="{{ user.name }}" disabled
+                   style="background:#f8fafc;color:var(--text-muted);">
+            <div class="form-text" style="color:var(--text-light);">
+              Name is set at registration and cannot be changed here.
+            </div>
+          </div>
+
+          <!-- Email (read-only) -->
+          <div class="mb-3">
+            <label class="form-label">Email Address</label>
+            <input type="text" class="form-control"
+                   value="{{ user.email }}" disabled
+                   style="background:#f8fafc;color:var(--text-muted);">
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Institution / University</label>
+              <input type="text" name="institution" class="form-control"
+                     placeholder="e.g. Universiti Utara Malaysia"
+                     value="{{ personal.institution if personal and personal.institution else '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Department / Faculty</label>
+              <input type="text" name="department" class="form-control"
+                     placeholder="e.g. School of Computing"
+                     value="{{ personal.department if personal and personal.department else '' }}">
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Academic Position</label>
+              <select name="position" class="form-select">
+                <option value="" disabled {% if not personal or not personal.position %}selected{% endif %}>
+                  Select your position…
+                </option>
+                {% for pos in ['Professor', 'Associate Professor', 'Assistant Professor',
+                               'Senior Lecturer', 'Lecturer', 'Postdoctoral Researcher',
+                               'PhD Candidate', 'Research Assistant', 'Independent Researcher'] %}
+                  <option value="{{ pos }}"
+                    {% if personal and personal.position == pos %}selected{% endif %}>
+                    {{ pos }}
+                  </option>
+                {% endfor %}
+              </select>
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Phone / Contact</label>
+              <input type="text" name="phone" class="form-control"
+                     placeholder="e.g. +60 12-345 6789"
+                     value="{{ personal.phone if personal and personal.phone else '' }}">
+            </div>
+          </div>
+
+          <div class="row g-3">
+            <div class="col-md-6 mb-3">
+              <label class="form-label">Personal / Academic Website</label>
+              <input type="url" name="website" class="form-control"
+                     placeholder="https://yourwebsite.com"
+                     value="{{ personal.website if personal and personal.website else '' }}">
+            </div>
+            <div class="col-md-6 mb-3">
+              <label class="form-label">ORCID iD</label>
+              <input type="text" name="orcid" class="form-control"
+                     placeholder="e.g. 0000-0002-1825-0097"
+                     value="{{ personal.orcid if personal and personal.orcid else '' }}">
+              <div class="form-text" style="color:var(--text-light);">
+                Your unique researcher identifier.
+              </div>
+            </div>
+          </div>
+
+          <hr style="border-color:var(--border-subtle);" class="my-4">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <a href="/expertise" class="btn btn-sm rounded-pill px-4"
+               style="border:1.5px solid var(--border-subtle);color:var(--text-muted);">
+              <i class="fa-solid fa-microscope me-1"></i> Go to Research Expertise
+            </a>
+            <button type="submit" class="btn btn-brand px-5">
+              <i class="fa-solid fa-floppy-disk me-2"></i> Save Profile
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+{% endblock %}

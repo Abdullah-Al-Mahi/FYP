@@ -1,56 +1,643 @@
-{% extends "base.html" %}
 
+{% extends "base.html" %}
 {% block content %}
-<div class="d-flex justify-content-between align-items-center mb-4">
-    <h2><i class="fa-solid fa-chart-line text-primary me-2"></i> Overview</h2>
-    <span class="badge bg-info text-dark fs-6 p-2 rounded-pill">
-        <i class="fa-solid fa-user me-1"></i> Welcome, {{ name }}
+
+<!-- ========== PAGE HEADER ========== -->
+<div class="page-header mt-4">
+    <div>
+        <p class="section-eyebrow mb-1">Reviewer Portal</p>
+        <h2 class="fw-bold mb-0">Dashboard</h2>
+    </div>
+
+    <span class="score-badge score-high px-3 py-2"
+          style="font-size:0.85rem;">
+        <i class="fa-solid fa-circle-user me-1"></i>
+        {{ name }}
     </span>
 </div>
 
-<div class="row g-4">
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 border-start border-primary border-4 rounded-3 h-100">
-            <div class="card-body text-center py-4">
-                <i class="fa-solid fa-file-lines fa-3x text-primary mb-3"></i>
-                <h5 class="card-title text-muted fw-bold">Assigned Articles</h5>
-                <h2 class="display-5 fw-bold mb-0">0</h2>
-            </div>
+<!-- ========== WELCOME SECTION ========== -->
+<div class="reviewer-welcome mb-4">
+    <div class="d-flex align-items-start gap-3">
+        <div class="reviewer-welcome-icon">
+            <i class="fa-solid fa-graduation-cap"></i>
         </div>
-    </div>
 
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 border-start border-success border-4 rounded-3 h-100">
-            <div class="card-body text-center py-4">
-                <i class="fa-solid fa-check-double fa-3x text-success mb-3"></i>
-                <h5 class="card-title text-muted fw-bold">Completed Reviews</h5>
-                <h2 class="display-5 fw-bold mb-0">0</h2>
-            </div>
-        </div>
-    </div>
+        <div class="flex-grow-1">
+            <h5 class="fw-bold mb-1">
+                Welcome, {{ name }}!
+            </h5>
 
-    <div class="col-md-4">
-        <div class="card shadow-sm border-0 border-start border-warning border-4 rounded-3 h-100">
-            <div class="card-body text-center py-4">
-                <i class="fa-solid fa-star fa-3x text-warning mb-3"></i>
-                <h5 class="card-title text-muted fw-bold">Profile Status</h5>
-                <h3 class="fw-bold mt-2 text-warning">Pending</h3>
-            </div>
+            <p class="mb-0"
+               style="color:var(--text-muted);font-size:0.88rem;">
+                Manage your research expertise and keep track
+                of the articles assigned to you.
+            </p>
         </div>
     </div>
 </div>
 
-<div class="row mt-5">
-    <div class="col-12">
-        <div class="card shadow-sm border-0 rounded-4">
-            <div class="card-header bg-white py-3">
-                <h5 class="mb-0 fw-bold"><i class="fa-solid fa-bell text-warning me-2"></i> Recent Activity</h5>
+<!-- ========== STATISTICS ========== -->
+<div class="row g-3 mb-4">
+
+    <!-- ASSIGNED ARTICLES -->
+    <div class="col-md-4">
+        <div class="sarms-kpi-card reviewer-stat-card h-100">
+
+            <div class="d-flex align-items-center
+                        justify-content-between mb-3">
+
+                <span class="reviewer-stat-label">
+                    Assigned Articles
+                </span>
+
+                <span class="reviewer-stat-icon"
+                      style="background:rgba(6,182,212,0.1);">
+                    <i class="fa-solid fa-file-lines"
+                       style="color:var(--accent-cyan);"></i>
+                </span>
             </div>
-            <div class="card-body">
-                <p class="text-muted mb-0">No recent activity to display. Please complete your expertise profile.</p>
-                <a href="/profile" class="btn btn-outline-primary mt-3"><i class="fa-solid fa-user-pen me-2"></i> Update Profile Now</a>
+
+            <div class="reviewer-stat-number">
+                {{ assigned_count | default(0) }}
             </div>
+
+            <p class="mb-0 mt-1 reviewer-stat-caption">
+                Confirmed assignments received
+            </p>
         </div>
     </div>
+
+    <!-- MATCHING ELIGIBILITY -->
+    <div class="col-md-4">
+        <div class="sarms-kpi-card reviewer-stat-card h-100">
+
+            <div class="d-flex align-items-center
+                        justify-content-between mb-3">
+
+                <span class="reviewer-stat-label">
+                    Matching Eligibility
+                </span>
+
+                <span class="reviewer-stat-icon"
+                      style="background:rgba(16,185,129,0.1);">
+                    <i class="fa-solid fa-user-check"
+                       style="color:var(--accent-emerald);"></i>
+                </span>
+            </div>
+
+            {% if profile_complete %}
+                <div class="reviewer-status-text"
+                     style="color:var(--accent-emerald);">
+                    <i class="fa-solid fa-circle-check me-1"></i>
+                    Eligible
+                </div>
+
+                <p class="mb-0 mt-1 reviewer-stat-caption">
+                    Your expertise profile can be used for matching
+                </p>
+            {% else %}
+                <div class="reviewer-status-text"
+                     style="color:var(--accent-amber);">
+                    <i class="fa-solid fa-circle-exclamation me-1"></i>
+                    Not Ready
+                </div>
+
+                <p class="mb-0 mt-1 reviewer-stat-caption">
+                    Complete your expertise to become eligible
+                </p>
+            {% endif %}
+
+        </div>
+    </div>
+
+    <!-- PROFILE COMPLETION -->
+    <div class="col-md-4">
+        <div class="sarms-kpi-card reviewer-stat-card h-100">
+
+            <div class="d-flex align-items-center
+                        justify-content-between mb-3">
+
+                <span class="reviewer-stat-label">
+                    Expertise Profile
+                </span>
+
+                <span class="reviewer-stat-icon"
+                      style="background:rgba(124,58,237,0.1);">
+                    <i class="fa-solid fa-chart-pie"
+                       style="color:var(--accent-violet);"></i>
+                </span>
+            </div>
+
+            <div class="reviewer-status-text"
+                 style="color:{% if profile_complete %}var(--accent-emerald){% else %}var(--accent-amber){% endif %};">
+
+                {{ 'Complete' if profile_complete else 'Incomplete' }}
+            </div>
+
+            <div class="sarms-progress mt-3">
+                <div class="sarms-progress-bar"
+                     role="progressbar"
+                     aria-label="Expertise completion"
+                     aria-valuenow="{{ profile_pct | default(0) }}"
+                     aria-valuemin="0"
+                     aria-valuemax="100"
+                     style="width:{{ profile_pct | default(0) }}%;">
+                </div>
+            </div>
+
+            <p class="mb-0 mt-2 reviewer-stat-caption">
+                {{ profile_pct | default(0) }}% complete
+            </p>
+        </div>
+    </div>
+
 </div>
+
+<!-- ========== PROFILE GUIDANCE ========== -->
+{% if not profile_complete %}
+
+<div class="reviewer-guidance mb-4">
+    <div class="d-flex flex-column flex-md-row
+                align-items-md-center gap-3">
+
+        <div class="reviewer-guidance-icon">
+            <i class="fa-solid fa-lightbulb"></i>
+        </div>
+
+        <div class="flex-grow-1">
+            <h6 class="fw-bold mb-1">
+                Complete your research expertise
+            </h6>
+
+            <p class="mb-0"
+               style="font-size:0.86rem;color:var(--text-muted);">
+                Add your research areas and expertise keywords
+                so SARMS can include you in reviewer matching.
+            </p>
+        </div>
+
+        <a href="{{ url_for('expertise') }}"
+           class="btn btn-brand rounded-pill px-4 flex-shrink-0">
+            <i class="fa-solid fa-pen-to-square me-2"></i>
+            Complete Expertise
+        </a>
+    </div>
+</div>
+
+{% else %}
+
+<div class="reviewer-ready mb-4">
+    <div class="d-flex flex-column flex-md-row
+                align-items-md-center gap-3">
+
+        <div class="reviewer-ready-icon">
+            <i class="fa-solid fa-circle-check"></i>
+        </div>
+
+        <div class="flex-grow-1">
+            <h6 class="fw-bold mb-1">
+                Your expertise profile is ready
+            </h6>
+
+            <p class="mb-0"
+               style="font-size:0.86rem;color:var(--text-muted);">
+                SARMS can now compare your expertise with article
+                submissions. Assignment decisions are made by
+                the programme chair.
+            </p>
+        </div>
+
+        <a href="{{ url_for('expertise') }}"
+           class="btn reviewer-outline-btn rounded-pill px-4 flex-shrink-0">
+            <i class="fa-solid fa-microscope me-2"></i>
+            Edit Expertise
+        </a>
+    </div>
+</div>
+
+{% endif %}
+
+<!-- ========== ASSIGNED ARTICLES ========== -->
+<div class="card border-0 shadow-sm mb-4">
+
+    <div class="card-header bg-white border-bottom
+                d-flex align-items-center
+                justify-content-between flex-wrap gap-2
+                py-3 px-4">
+
+        <h6 class="mb-0 fw-bold"
+            style="font-family:'Sora',sans-serif;">
+            <i class="fa-solid fa-file-lines me-2"
+               style="color:var(--accent-cyan);"></i>
+            My Assigned Articles
+        </h6>
+
+        <a href="{{ url_for('expertise') }}"
+           class="btn btn-sm rounded-pill px-3 fw-semibold"
+           style="background:rgba(6,182,212,0.1);
+                  color:#0891b2;
+                  font-size:0.8rem;">
+            <i class="fa-solid fa-user-pen me-1"></i>
+            Update Expertise
+        </a>
+
+    </div>
+
+    <div class="card-body p-0">
+
+        {% if assignments %}
+
+        <div class="table-responsive">
+            <table class="sarms-table">
+                <thead>
+                    <tr>
+                        <th>#</th>
+                        <th>Article Title</th>
+                        <th>Assigned On</th>
+                        <th>Similarity Score</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+
+                <tbody>
+
+                    {% for a in assignments %}
+
+                    <tr>
+                        <td style="color:var(--text-light);">
+                            {{ loop.index }}
+                        </td>
+
+                        <td class="fw-semibold"
+                            style="color:var(--primary-navy);
+                                   min-width:220px;">
+                            {{ a.title }}
+                        </td>
+
+                        <td style="color:var(--text-muted);
+                                   white-space:nowrap;">
+                            {{ a.assigned_on or '—' }}
+                        </td>
+
+                        <td>
+                            {% set score = a.similarity_score or 0 %}
+
+                            <span class="score-badge
+                                {% if score >= 0.5 %}
+                                    score-high
+                                {% elif score >= 0.25 %}
+                                    score-medium
+                                {% else %}
+                                    score-low
+                                {% endif %}">
+
+                                {{ "%.4f"|format(score) }}
+                            </span>
+                        </td>
+
+                        <td>
+                            <span class="score-badge score-high">
+                                <i class="fa-solid fa-circle-check me-1"></i>
+                                Assigned
+                            </span>
+                        </td>
+                    </tr>
+
+                    {% endfor %}
+
+                </tbody>
+            </table>
+        </div>
+
+        <div class="reviewer-table-footer">
+            <i class="fa-solid fa-circle-info me-1"
+               style="color:var(--accent-cyan);"></i>
+
+            These articles were assigned by the programme chair
+            based on the reviewer's expertise and the final
+            administrative decision.
+        </div>
+
+        {% else %}
+
+        <!-- NO ASSIGNMENTS -->
+        <div class="reviewer-empty-state">
+
+            <div class="reviewer-empty-icon">
+                <i class="fa-solid fa-inbox"></i>
+            </div>
+
+            <h6 class="fw-bold mb-2">
+                No articles assigned yet
+            </h6>
+
+            {% if profile_complete %}
+
+            <p class="reviewer-empty-description">
+                Your expertise profile is ready for matching.
+                When an administrator confirms an assignment
+                for your account, it will appear here.
+            </p>
+
+            <a href="{{ url_for('expertise') }}"
+               class="btn reviewer-outline-btn rounded-pill px-4 mt-2">
+                <i class="fa-solid fa-microscope me-2"></i>
+                View My Expertise
+            </a>
+
+            {% else %}
+
+            <p class="reviewer-empty-description">
+                You haven't received any assignments.
+                Complete your expertise profile first so
+                SARMS can consider you for relevant articles.
+            </p>
+
+            <a href="{{ url_for('expertise') }}"
+               class="btn btn-brand rounded-pill px-4 mt-2">
+                <i class="fa-solid fa-pen-to-square me-2"></i>
+                Complete My Expertise
+            </a>
+
+            {% endif %}
+
+        </div>
+
+        {% endif %}
+
+    </div>
+</div>
+
+<!-- ========== QUICK ACCESS ========== -->
+<div class="row g-3 mb-2">
+
+    <div class="col-md-6">
+        <a href="{{ url_for('my_profile') }}"
+           class="text-decoration-none">
+
+            <div class="sarms-kpi-card reviewer-quick-link
+                        d-flex align-items-center gap-3 p-3">
+
+                <div class="reviewer-quick-icon"
+                     style="background:rgba(6,182,212,0.1);">
+                    <i class="fa-solid fa-circle-user"
+                       style="color:var(--accent-cyan);"></i>
+                </div>
+
+                <div class="flex-grow-1">
+                    <div class="fw-bold reviewer-quick-title">
+                        My Profile
+                    </div>
+
+                    <div class="reviewer-quick-subtitle">
+                        Update personal and academic information
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-chevron-right"
+                   style="color:var(--text-light);"></i>
+
+            </div>
+        </a>
+    </div>
+
+    <div class="col-md-6">
+        <a href="{{ url_for('expertise') }}"
+           class="text-decoration-none">
+
+            <div class="sarms-kpi-card reviewer-quick-link
+                        d-flex align-items-center gap-3 p-3">
+
+                <div class="reviewer-quick-icon"
+                     style="background:rgba(124,58,237,0.1);">
+                    <i class="fa-solid fa-microscope"
+                       style="color:var(--accent-violet);"></i>
+                </div>
+
+                <div class="flex-grow-1">
+                    <div class="fw-bold reviewer-quick-title">
+                        Research Expertise
+                    </div>
+
+                    <div class="reviewer-quick-subtitle">
+                        Manage research areas, keywords and biography
+                    </div>
+                </div>
+
+                <i class="fa-solid fa-chevron-right"
+                   style="color:var(--text-light);"></i>
+
+            </div>
+        </a>
+    </div>
+
+</div>
+
+<!-- ========== PAGE-SPECIFIC STYLING ========== -->
+<style>
+    .reviewer-welcome {
+        background: linear-gradient(
+            110deg,
+            rgba(6,182,212,0.09),
+            rgba(124,58,237,0.06)
+        );
+        border: 1px solid rgba(6,182,212,0.15);
+        border-radius: 16px;
+        padding: 20px 24px;
+    }
+
+    .reviewer-welcome-icon {
+        width: 44px;
+        height: 44px;
+        border-radius: 12px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: var(--grad-glow);
+        color: #fff;
+        font-size: 1.1rem;
+        flex-shrink: 0;
+    }
+
+    .reviewer-stat-card {
+        min-height: 172px;
+    }
+
+    .reviewer-stat-label {
+        font-size: 0.78rem;
+        font-weight: 700;
+        text-transform: uppercase;
+        letter-spacing: 0.5px;
+        color: var(--text-muted);
+    }
+
+    .reviewer-stat-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 36px;
+        height: 36px;
+        border-radius: 9px;
+        flex-shrink: 0;
+    }
+
+    .reviewer-stat-number {
+        font-family: 'Sora', sans-serif;
+        font-size: 2.2rem;
+        font-weight: 800;
+        line-height: 1.3;
+        color: var(--primary-navy);
+    }
+
+    .reviewer-status-text {
+        font-family: 'Sora', sans-serif;
+        font-size: 1.32rem;
+        font-weight: 800;
+        line-height: 1.5;
+    }
+
+    .reviewer-stat-caption {
+        font-size: 0.8rem;
+        color: var(--text-muted);
+    }
+
+    .reviewer-guidance,
+    .reviewer-ready {
+        padding: 18px 22px;
+        border-radius: 14px;
+    }
+
+    .reviewer-guidance {
+        background: rgba(245,158,11,0.07);
+        border: 1px solid rgba(245,158,11,0.22);
+    }
+
+    .reviewer-ready {
+        background: rgba(16,185,129,0.07);
+        border: 1px solid rgba(16,185,129,0.2);
+    }
+
+    .reviewer-guidance-icon,
+    .reviewer-ready-icon {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 40px;
+        height: 40px;
+        border-radius: 10px;
+        flex-shrink: 0;
+        font-size: 1rem;
+    }
+
+    .reviewer-guidance-icon {
+        color: #d97706;
+        background: rgba(245,158,11,0.12);
+    }
+
+    .reviewer-ready-icon {
+        color: #059669;
+        background: rgba(16,185,129,0.12);
+    }
+
+    .reviewer-outline-btn {
+        border: 1px solid var(--border-subtle);
+        background: #fff;
+        color: var(--primary-navy);
+        font-family: 'Sora', sans-serif;
+        font-size: 0.82rem;
+        font-weight: 600;
+    }
+
+    .reviewer-outline-btn:hover {
+        background: #f8fafc;
+        color: var(--primary-navy);
+        border-color: var(--accent-cyan);
+    }
+
+    .reviewer-empty-state {
+        text-align: center;
+        padding: 55px 24px;
+    }
+
+    .reviewer-empty-icon {
+        width: 64px;
+        height: 64px;
+        margin: 0 auto 18px;
+        border-radius: 18px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        background: #f1f5f9;
+        color: #94a3b8;
+        font-size: 1.7rem;
+    }
+
+    .reviewer-empty-description {
+        max-width: 470px;
+        margin: 0 auto 12px;
+        color: var(--text-muted);
+        font-size: 0.86rem;
+        line-height: 1.7;
+    }
+
+    .reviewer-table-footer {
+        padding: 14px 22px;
+        border-top: 1px solid var(--border-subtle);
+        color: var(--text-muted);
+        font-size: 0.8rem;
+    }
+
+    .reviewer-quick-link {
+        cursor: pointer;
+        transition: transform 0.2s, box-shadow 0.2s;
+    }
+
+    .reviewer-quick-link:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 24px rgba(12,26,46,0.08);
+    }
+
+    .reviewer-quick-icon {
+        width: 42px;
+        height: 42px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        border-radius: 11px;
+        flex-shrink: 0;
+    }
+
+    .reviewer-quick-title {
+        font-family: 'Sora', sans-serif;
+        font-size: 0.88rem;
+        color: var(--primary-navy);
+    }
+
+    .reviewer-quick-subtitle {
+        font-size: 0.78rem;
+        color: var(--text-muted);
+    }
+
+    @media (max-width: 576px) {
+        .reviewer-welcome {
+            padding: 18px;
+        }
+
+        .reviewer-stat-card {
+            min-height: auto;
+        }
+
+        .reviewer-empty-state {
+            padding: 40px 18px;
+        }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+        .reviewer-quick-link {
+            transition: none;
+        }
+    }
+</style>
+
 {% endblock %}

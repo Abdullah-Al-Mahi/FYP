@@ -1,75 +1,170 @@
 {% extends "base.html" %}
 {% block content %}
 
-
-<!-- Hero Section -->
-<section class="py-5 d-flex align-items-center">
-    <div class="container">
-        <div class="p-5 rounded-4 text-center hero-content-animate"
-            style="background: #ffffff !important; box-shadow: 0 10px 30px rgba(0,0,0,0.08) !important; border: 1px solid rgba(0,0,0,0.05) !important;">
-
-            <div class="mb-4">
-                <span class="fs-2 fw-bold text-dark">
-                    <i class="fa-solid fa-network-wired me-2" style="color: var(--accent-teal);"></i> SARMS
-                </span>
-            </div>
-
-            <h1 class="text-nowrap"
-                style="font-family: 'Lexend', sans-serif !important; color: var(--primary-navy); font-weight: 900 !important; font-size: 2.5rem !important; text-transform: uppercase !important; letter-spacing: -1px;">
-                INTELLIGENT <span class="text-gradient">PEER-REVIEW ALLOCATION</span>
-            </h1>
-
-            <p class="lead text-secondary mb-5 mx-auto" style="max-width: 700px; font-weight: 400; font-size: 1.25rem;">
-                SARMS eliminates manual bottlenecks. We analyze <strong>submission metadata</strong> and
-                <strong>reviewer profiles</strong> to instantly generate accurate, data-driven assignments.
-            </p>
-
-            <a href="/register" class="btn btn-lg px-5 py-3 rounded-pill fw-bold shadow-lg"
-                style="background: linear-gradient(135deg, var(--primary-navy), #0ea5e9); color: white; border: none; font-size: 1.1rem; font-family: 'Lexend', sans-serif !important; letter-spacing: 0.5px;">
-                GET STARTED NOW <i class="fa-solid fa-arrow-right ms-2"></i>
-            </a>
-
-
-        </div>
+<section class="pt-5 pb-4">
+  <div class="hero-wrap text-center fade-up mt-2">
+    <div class="d-flex align-items-center justify-content-center gap-2 mb-4">
+      <span class="d-flex align-items-center justify-content-center rounded-2"
+            style="width:44px;height:44px;background:var(--grad-glow);">
+        <i class="fa-solid fa-network-wired" style="color:#fff;font-size:1.1rem;"></i>
+      </span>
+      <span class="sarms-brand" style="font-size:1.8rem;">
+        SARM<span class="brand-s">S</span><span class="brand-dot"></span>
+      </span>
     </div>
+    <p class="section-eyebrow mb-3">Conference Management Technology</p>
+    <h1 class="display-hero mb-4">
+      Intelligent<br><span class="text-gradient">Peer-Review Allocation</span>
+    </h1>
+    <p class="lead mb-5 mx-auto"
+       style="max-width:620px;color:var(--text-muted);font-size:1.1rem;font-weight:400;">
+      SARMS eliminates the manual bottleneck of reviewer assignment.
+      We analyse <strong style="color:var(--text-dark);">submission metadata</strong> and
+      <strong style="color:var(--text-dark);">reviewer expertise profiles</strong>
+      to generate accurate, ranked assignments in seconds — not hours.
+    </p>
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+      <a href="/register" class="btn-glow btn">Get Started <i class="fa-solid fa-arrow-right ms-2"></i></a>
+      <a href="/login" class="btn rounded-pill px-5 py-3 fw-semibold"
+         style="border:1.5px solid var(--border-subtle);color:var(--text-muted);font-size:0.95rem;">Sign In</a>
+    </div>
+  </div>
 </section>
 
-<section class="py-5 bg-white shadow-sm rounded-4 my-5">
-    <div class="container py-4">
-        <div class="row g-4 text-center">
-            <div class="col-md-4 stagger-animate" style="animation-delay: 0.2s;">
-                <div class="p-4 rounded-4 feature-card h-100">
-                    <i class="fa-solid fa-bolt fa-3x mb-3" style="color: var(--accent-teal);"></i>
-                    <h3 class="fw-extrabold mb-3">Fast Processing</h3>
-                    <p class="text-secondary">No more manual searching. Our automated system finds the best-fit
-                        reviewers in seconds.</p>
-                </div>
-            </div>
-            <div class="col-md-4 stagger-animate" style="animation-delay: 0.4s;">
-                <div class="p-4 rounded-4 feature-card h-100">
-                    <i class="fa-solid fa-user-check fa-3x mb-3" style="color: var(--accent-teal);"></i>
-                    <h3 class="fw-extrabold mb-3">Expert Matching</h3>
-                    <p class="text-secondary">Matches submissions to reviewers based on deep expertise and research
-                        history.</p>
-                </div>
-            </div>
-            <div class="col-md-4 stagger-animate" style="animation-delay: 0.6s;">
-                <div class="p-4 rounded-4 feature-card h-100">
-                    <i class="fa-solid fa-shield-halved fa-3x mb-3" style="color: var(--accent-teal);"></i>
-                    <h3 class="fw-extrabold mb-3">High Quality</h3>
-                    <p class="text-secondary">Configurable filters ensure that only the most relevant experts review
-                        your work.</p>
-                </div>
-            </div>
-        </div>
+<section class="py-2">
+  <div class="row g-3">
+    <div class="col-6 col-md-3 fade-up stagger-1">
+      <div class="stat-card">
+        <div class="step-number" style="font-size:2.4rem;">50+</div>
+        <p class="mb-0 mt-1" style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Simulated Articles</p>
+      </div>
     </div>
+    <div class="col-6 col-md-3 fade-up stagger-2">
+      <div class="stat-card">
+        <div class="step-number" style="font-size:2.4rem;">20</div>
+        <p class="mb-0 mt-1" style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Expert Reviewers</p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 fade-up stagger-3">
+      <div class="stat-card">
+        <div class="step-number" style="font-size:2.4rem;">&lt;5s</div>
+        <p class="mb-0 mt-1" style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Match Generation</p>
+      </div>
+    </div>
+    <div class="col-6 col-md-3 fade-up stagger-4">
+      <div class="stat-card">
+        <div class="step-number" style="font-size:2.4rem;">≥0.70</div>
+        <p class="mb-0 mt-1" style="font-size:0.82rem;color:var(--text-muted);font-weight:500;">Precision@3 Target</p>
+      </div>
+    </div>
+  </div>
 </section>
 
-<!-- Call to Action Section -->
-<section class="py-5 text-center">
-    <h3 class="fw-bold mb-3">Ready to contribute?</h3>
-    <p class="text-muted mb-4">Join our growing community of academic reviewers.</p>
-    <a href="/submit" class="btn btn-outline-dark px-4 rounded-pill">Submit an Article</a>
+<section class="py-4">
+  <div class="text-center mb-5">
+    <p class="section-eyebrow">Why SARMS</p>
+    <h2 class="fw-bold mt-2">Built for modern conference management</h2>
+  </div>
+  <div class="row g-4">
+    <div class="col-md-4 fade-up stagger-1">
+      <div class="feature-card p-4 h-100">
+        <div class="mb-3 d-flex align-items-center justify-content-center rounded-3"
+             style="width:52px;height:52px;background:rgba(6,182,212,0.1);">
+          <i class="fa-solid fa-bolt" style="color:var(--accent-cyan);font-size:1.3rem;"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Fast Processing</h5>
+        <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.7;">
+          No more manual searching through CVs. Our TF-IDF engine ranks the best-fit reviewers for any article in under five seconds.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4 fade-up stagger-2">
+      <div class="feature-card p-4 h-100">
+        <div class="mb-3 d-flex align-items-center justify-content-center rounded-3"
+             style="width:52px;height:52px;background:rgba(124,58,237,0.1);">
+          <i class="fa-solid fa-user-check" style="color:var(--accent-violet);font-size:1.3rem;"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Expert Matching</h5>
+        <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.7;">
+          Cosine similarity across title, abstract, keywords, and reviewer expertise ensures every recommendation is data-driven and transparent.
+        </p>
+      </div>
+    </div>
+    <div class="col-md-4 fade-up stagger-3">
+      <div class="feature-card p-4 h-100">
+        <div class="mb-3 d-flex align-items-center justify-content-center rounded-3"
+             style="width:52px;height:52px;background:rgba(16,185,129,0.1);">
+          <i class="fa-solid fa-shield-halved" style="color:var(--accent-emerald);font-size:1.3rem;"></i>
+        </div>
+        <h5 class="fw-bold mb-2">Full Accountability</h5>
+        <p style="color:var(--text-muted);font-size:0.92rem;line-height:1.7;">
+          Every matching run, override, and confirmation is written to an immutable audit log — giving programme chairs complete traceability.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4">
+  <div class="p-5 rounded-4" style="background:#fff;border:1px solid var(--border-subtle);">
+    <div class="text-center mb-5">
+      <p class="section-eyebrow">The Process</p>
+      <h2 class="fw-bold mt-2">How SARMS works</h2>
+      <p style="color:var(--text-muted);max-width:520px;margin:12px auto 0;">
+        Three steps from article submission to confirmed reviewer assignment.
+      </p>
+    </div>
+    <div class="row g-4 align-items-start">
+      <div class="col-md-4 text-center fade-up stagger-1">
+        <div class="step-number mb-3">01</div>
+        <div class="mb-3 mx-auto d-flex align-items-center justify-content-center rounded-3"
+             style="width:56px;height:56px;background:rgba(6,182,212,0.08);">
+          <i class="fa-solid fa-user-pen" style="color:var(--accent-cyan);font-size:1.4rem;"></i>
+        </div>
+        <h6 class="fw-bold mb-2">Reviewers Build Profiles</h6>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">
+          Reviewers register and self-declare their research areas, expertise keywords, and an optional biography. No external database needed.
+        </p>
+      </div>
+      <div class="col-md-4 text-center fade-up stagger-2">
+        <div class="step-number mb-3">02</div>
+        <div class="mb-3 mx-auto d-flex align-items-center justify-content-center rounded-3"
+             style="width:56px;height:56px;background:rgba(124,58,237,0.08);">
+          <i class="fa-solid fa-file-circle-plus" style="color:var(--accent-violet);font-size:1.4rem;"></i>
+        </div>
+        <h6 class="fw-bold mb-2">Admin Uploads Articles</h6>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">
+          The programme chair enters each article's title, abstract (≤300 words), and up to ten keywords into the system.
+        </p>
+      </div>
+      <div class="col-md-4 text-center fade-up stagger-3">
+        <div class="step-number mb-3">03</div>
+        <div class="mb-3 mx-auto d-flex align-items-center justify-content-center rounded-3"
+             style="width:56px;height:56px;background:rgba(16,185,129,0.08);">
+          <i class="fa-solid fa-ranking-star" style="color:var(--accent-emerald);font-size:1.4rem;"></i>
+        </div>
+        <h6 class="fw-bold mb-2">SARMS Matches & Ranks</h6>
+        <p style="color:var(--text-muted);font-size:0.88rem;line-height:1.7;">
+          TF-IDF vectorisation + cosine similarity produces a ranked, threshold-filtered reviewer list. The admin confirms or overrides — every action is logged.
+        </p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="py-4 mb-4">
+  <div class="p-5 rounded-4 text-center" style="background:var(--grad-brand);color:#fff;">
+    <h3 class="fw-bold mb-2" style="font-family:'Sora',sans-serif;color:#fff;">
+      Ready to join the reviewer network?
+    </h3>
+    <p style="color:rgba(255,255,255,0.7);margin-bottom:28px;">
+      Register in under a minute and start contributing to quality peer review.
+    </p>
+    <a href="/register" class="btn rounded-pill px-5 py-3 fw-bold"
+       style="background:#fff;color:var(--primary-navy);font-size:0.95rem;font-family:'Sora',sans-serif;">
+      Create Your Account <i class="fa-solid fa-arrow-right ms-2"></i>
+    </a>
+  </div>
 </section>
 
 {% endblock %}

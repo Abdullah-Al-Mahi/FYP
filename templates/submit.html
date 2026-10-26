@@ -1,35 +1,189 @@
 {% extends "base.html" %}
 {% block content %}
 
-<div class="container py-5">
-    <div class="row justify-content-center">
-        <div class="col-md-8">
-            <div class="p-5 bg-white shadow-sm rounded-4 border">
-                <h2 class="fw-bold mb-4" style="font-family: 'Lexend', sans-serif;">Submit Article</h2>
-                
-                <form action="/submit" method="POST" enctype="multipart/form-data">
-                    <div class="mb-3">
-                        <label class="form-label">Article Title</label>
-                        <input type="text" name="title" class="form-control" required>
-                    </div>
-                    
-                    <div class="mb-3">
-                        <label class="form-label">Abstract</label>
-                        <textarea name="abstract" class="form-control" rows="5" required></textarea>
-                    </div>
-
-                    <div class="mb-4">
-                        <label class="form-label">Upload PDF</label>
-                        <input type="file" name="file" class="form-control" accept=".pdf" required>
-                    </div>
-
-                    <button type="submit" class="btn btn-dark w-100 py-3 rounded-pill fw-bold">
-                        SUBMIT ARTICLE
-                    </button>
-                </form>
-            </div>
-        </div>
-    </div>
+<div class="page-header mt-4">
+  <div>
+    <p class="section-eyebrow mb-1">Reviewer Portal</p>
+    <h2 class="fw-bold mb-0">Submit Article</h2>
+  </div>
+  <a href="/dashboard" class="btn btn-sm rounded-pill px-4 fw-semibold"
+     style="border:1.5px solid var(--border-subtle);color:var(--text-muted);font-size:0.85rem;">
+    <i class="fa-solid fa-chevron-left me-1"></i> Dashboard
+  </a>
 </div>
+
+<div class="row justify-content-center">
+  <div class="col-lg-8">
+    <div class="card border-0 shadow-sm">
+
+      <div class="card-header bg-white border-bottom py-3 px-4">
+        <h6 class="mb-0 fw-bold" style="font-family:'Sora',sans-serif;">
+          <i class="fa-solid fa-file-arrow-up me-2" style="color:var(--accent-cyan);"></i>
+          Article Metadata Submission
+        </h6>
+      </div>
+
+      <div class="card-body p-4 p-md-5">
+
+        <div class="sarms-alert-info mb-4">
+          <i class="fa-solid fa-circle-info me-2"></i>
+          <strong>Note:</strong> Only article metadata is processed for reviewer matching.
+          Abstract maximum <strong>300 words</strong>, keywords maximum <strong>10 terms</strong>.
+        </div>
+
+        <form method="POST" action="/submit">
+
+          <!-- Title -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="fa-solid fa-heading me-1" style="color:var(--accent-cyan);"></i>
+              Article Title
+            </label>
+            <input type="text" name="title" class="form-control"
+                   placeholder="e.g. Deep Learning for Medical Image Segmentation"
+                   value="{{ title }}" required>
+          </div>
+
+          <!-- Abstract -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="fa-solid fa-align-left me-1" style="color:var(--accent-violet);"></i>
+              Abstract
+            </label>
+            <textarea name="abstract" id="abstractField"
+                      class="form-control" rows="8"
+                      placeholder="Paste your article abstract here (maximum 300 words)…"
+                      required>{{ abstract }}</textarea>
+            <div class="d-flex justify-content-between mt-1">
+              <div class="form-text" style="color:var(--text-light);">
+                Describe your research clearly — this is used by the matching engine.
+              </div>
+              <div style="font-size:0.8rem;font-family:'Sora',sans-serif;font-weight:600;">
+                <span id="wordCount"
+                      style="color:var(--text-muted);">0</span>
+                <span style="color:var(--text-light);"> / 300 words</span>
+              </div>
+            </div>
+            <!-- Word count progress bar -->
+            <div class="sarms-progress mt-2">
+              <div id="wordProgressBar" class="sarms-progress-bar"
+                   style="width:0%;transition:width 0.3s ease;"></div>
+            </div>
+          </div>
+
+          <!-- Keywords -->
+          <div class="mb-4">
+            <label class="form-label">
+              <i class="fa-solid fa-tags me-1" style="color:var(--accent-emerald);"></i>
+              Keywords
+            </label>
+            <input type="text" name="keywords" id="keywordsField"
+                   class="form-control"
+                   placeholder="e.g. deep learning, CNN, image segmentation, medical AI"
+                   value="{{ keywords }}" required>
+            <div class="d-flex justify-content-between mt-1">
+              <div class="form-text" style="color:var(--text-light);">
+                Separate with commas. These are weighted heavily by the matching engine.
+              </div>
+              <div style="font-size:0.8rem;font-family:'Sora',sans-serif;font-weight:600;">
+                <span id="keywordCount" style="color:var(--text-muted);">0</span>
+                <span style="color:var(--text-light);"> / 10 keywords</span>
+              </div>
+            </div>
+
+            <!-- Keyword tags preview -->
+            <div id="keywordTags" class="mt-2 d-flex flex-wrap gap-2"></div>
+          </div>
+
+          <hr style="border-color:var(--border-subtle);" class="my-4">
+
+          <div class="d-flex justify-content-between align-items-center">
+            <p class="mb-0" style="font-size:0.82rem;color:var(--text-light);">
+              <i class="fa-solid fa-lock me-1"></i>
+              Submitted by <strong>{{ session.get('name', '') }}</strong>
+            </p>
+            <button type="submit" class="btn btn-brand px-5">
+              <i class="fa-solid fa-paper-plane me-2"></i> Submit Article
+            </button>
+          </div>
+
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  // ── Word counter + progress bar ──────────────────────
+  const abstractField   = document.getElementById('abstractField');
+  const wordCountEl     = document.getElementById('wordCount');
+  const wordProgressBar = document.getElementById('wordProgressBar');
+
+  function updateWordCount() {
+    const text  = abstractField.value.trim();
+    const words = text === '' ? 0 : text.split(/\s+/).length;
+    const pct   = Math.min((words / 300) * 100, 100);
+
+    wordCountEl.textContent = words;
+
+    if (words > 300) {
+      wordCountEl.style.color      = '#dc2626';
+      wordProgressBar.style.background = '#f87171';
+    } else if (words > 250) {
+      wordCountEl.style.color      = '#d97706';
+      wordProgressBar.style.background = '#f59e0b';
+    } else {
+      wordCountEl.style.color      = 'var(--text-muted)';
+      wordProgressBar.style.background = 'var(--grad-accent)';
+    }
+
+    wordProgressBar.style.width = pct + '%';
+  }
+
+  abstractField.addEventListener('input', updateWordCount);
+  updateWordCount(); // run on load in case of pre-filled value
+
+  // ── Keyword counter + tag preview ────────────────────
+  const keywordsField = document.getElementById('keywordsField');
+  const keywordCountEl = document.getElementById('keywordCount');
+  const keywordTags    = document.getElementById('keywordTags');
+
+  function updateKeywords() {
+    const raw  = keywordsField.value;
+    const tags = raw.split(',').map(k => k.trim()).filter(k => k !== '');
+    const count = tags.length;
+
+    keywordCountEl.textContent = count;
+    keywordCountEl.style.color = count > 10 ? '#dc2626' : 'var(--text-muted)';
+
+    // Render tag pills
+    keywordTags.innerHTML = '';
+    tags.slice(0, 10).forEach(tag => {
+      const pill = document.createElement('span');
+      pill.textContent = tag;
+      pill.style.cssText = `
+        display:inline-block;padding:3px 12px;border-radius:100px;
+        font-size:0.78rem;font-weight:600;font-family:'Sora',sans-serif;
+        background:rgba(6,182,212,0.1);color:#0891b2;
+      `;
+      keywordTags.appendChild(pill);
+    });
+
+    // Show overflow warning pill
+    if (count > 10) {
+      const warn = document.createElement('span');
+      warn.textContent = `+${count - 10} over limit`;
+      warn.style.cssText = `
+        display:inline-block;padding:3px 12px;border-radius:100px;
+        font-size:0.78rem;font-weight:600;font-family:'Sora',sans-serif;
+        background:rgba(239,68,68,0.1);color:#dc2626;
+      `;
+      keywordTags.appendChild(warn);
+    }
+  }
+
+  keywordsField.addEventListener('input', updateKeywords);
+  updateKeywords(); // run on load
+</script>
 
 {% endblock %}

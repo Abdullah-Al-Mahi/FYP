@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header mt-4">
+  <div>
+    <p class="section-eyebrow mb-1">Admin</p>
+    <h2 class="fw-bold mb-0">Article Management</h2>
+  </div>
+  <a href="/admin/dashboard" class="btn btn-sm rounded-pill px-4 fw-semibold"
+     style="border:1.5px solid var(--border-subtle);color:var(--text-muted);font-size:0.85rem;">
+    <i class="fa-solid fa-chevron-left me-1"></i> Back to Dashboard
+  </a>
+</div>
+
+<div class="row g-4">
+  <div class="col-lg-5">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom py-3 px-4">
+        <h6 class="mb-0 fw-bold" style="font-family:'Sora',sans-serif;">
+          <i class="fa-solid fa-file-circle-plus me-2" style="color:var(--accent-cyan);"></i>Add New Article
+        </h6>
+      </div>
+      <div class="card-body p-4">
+        <div class="sarms-alert-info mb-4">
+          <i class="fa-solid fa-circle-info me-2"></i>
+          Only metadata is processed. Abstract max <strong>300 words</strong>, keywords max <strong>10 terms</strong>.
+        </div>
+        <form method="POST" action="/admin/articles">
+          <div class="mb-3">
+            <label class="form-label">Article Title</label>
+            <input type="text" name="title" class="form-control"
+                   placeholder="e.g. Deep Learning for Medical Image Segmentation" required>
+          </div>
+          <div class="mb-3">
+            <label class="form-label">Abstract</label>
+            <textarea name="abstract" class="form-control" rows="6"
+                      placeholder="Paste the article abstract here (max 300 words)…"
+                      maxlength="2400" required></textarea>
+            <div class="form-text" style="color:var(--text-light);">
+              <span id="wordCount">0</span> / 300 words
+            </div>
+          </div>
+          <div class="mb-4">
+            <label class="form-label">Keywords</label>
+            <input type="text" name="keywords" class="form-control"
+                   placeholder="e.g. deep learning, CNN, image segmentation, medical AI" required>
+            <div class="form-text" style="color:var(--text-light);">Separate with commas. Maximum 10 keywords.</div>
+          </div>
+          <button type="submit" class="btn btn-brand w-100">
+            <i class="fa-solid fa-plus me-2"></i> Add Article
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <div class="col-lg-7">
+    <div class="card border-0 shadow-sm">
+      <div class="card-header bg-white border-bottom d-flex align-items-center justify-content-between py-3 px-4">
+        <h6 class="mb-0 fw-bold" style="font-family:'Sora',sans-serif;">
+          <i class="fa-solid fa-list me-2" style="color:var(--accent-violet);"></i>
+          All Articles
+          <span class="ms-2 score-badge role-badge-reviewer">{{ articles|length if articles else 0 }}</span>
+        </h6>
+      </div>
+      <div class="card-body p-0">
+        {% if articles %}
+          <table class="sarms-table">
+            <thead>
+              <tr><th>Title</th><th>Keywords</th><th>Status</th><th></th></tr>
+            </thead>
+            <tbody>
+              {% for article in articles %}
+              <tr>
+                <td>
+                  <div class="fw-semibold" style="color:var(--primary-navy);font-size:0.88rem;">
+                    {{ article.title[:55] }}{% if article.title|length > 55 %}…{% endif %}
+                  </div>
+                  <div style="font-size:0.78rem;color:var(--text-light);">#{{ article.id }}</div>
+                </td>
+                <td style="font-size:0.82rem;color:var(--text-muted);">
+                  {{ article.keywords[:45] }}{% if article.keywords|length > 45 %}…{% endif %}
+                </td>
+                <td>
+                  {% if article.assigned %}
+                    <span class="score-badge score-high">Assigned</span>
+                  {% else %}
+                    <span class="score-badge score-medium">Pending</span>
+                  {% endif %}
+                </td>
+                <td>
+                  <a href="/admin/match/{{ article.id }}"
+                     class="btn btn-sm rounded-pill px-3"
+                     style="background:rgba(124,58,237,0.08);color:var(--accent-violet);font-size:0.78rem;font-weight:600;">
+                    <i class="fa-solid fa-wand-magic-sparkles me-1"></i> Match
+                  </a>
+                </td>
+              </tr>
+              {% endfor %}
+            </tbody>
+          </table>
+        {% else %}
+          <div class="text-center py-5">
+            <i class="fa-solid fa-folder-open fa-2x mb-3" style="color:var(--text-light);"></i>
+            <p style="color:var(--text-muted);">No articles added yet. Use the form to add the first one.</p>
+          </div>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+  const abstractField = document.querySelector('textarea[name="abstract"]');
+  const wordCountEl   = document.getElementById('wordCount');
+  if (abstractField && wordCountEl) {
+    abstractField.addEventListener('input', function () {
+      const words = this.value.trim() === '' ? 0 : this.value.trim().split(/\s+/).length;
+      wordCountEl.textContent = words;
+      wordCountEl.style.color = words > 300 ? '#dc2626' : 'var(--text-light)';
+    });
+  }
+</script>
+
+{% endblock %}

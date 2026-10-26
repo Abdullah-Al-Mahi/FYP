@@ -1,0 +1,82 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="row justify-content-center mt-5">
+  <div class="col-md-6">
+    <div class="card border-0 shadow-sm text-center p-5" style="border-radius:20px;">
+
+      <!-- Animated checkmark -->
+      <div class="mx-auto mb-4 d-flex align-items-center justify-content-center rounded-circle"
+           style="width:80px;height:80px;background:rgba(16,185,129,0.1);
+                  animation: popIn 0.5s cubic-bezier(0.16,1,0.3,1) forwards;">
+        <i class="fa-solid fa-circle-check"
+           style="font-size:2.5rem;color:var(--accent-emerald);"></i>
+      </div>
+
+      <h3 class="fw-bold mb-2" style="font-family:'Sora',sans-serif;">
+        Article Submitted!
+      </h3>
+      <p style="color:var(--text-muted);max-width:380px;margin:0 auto 32px;">
+        Your article has been received and is now available for reviewer matching
+        by the programme chair.
+      </p>
+
+      <!-- What happens next -->
+      <div class="text-start p-4 rounded-3 mb-4"
+           style="background:#f8fafc;border:1px solid var(--border-subtle);">
+        <p class="fw-bold mb-3" style="font-size:0.85rem;font-family:'Sora',sans-serif;
+                                        color:var(--primary-navy);">
+          What happens next
+        </p>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <span class="d-flex align-items-center justify-content-center rounded-2 flex-shrink-0"
+                style="width:28px;height:28px;background:rgba(6,182,212,0.1);">
+            <i class="fa-solid fa-1" style="color:var(--accent-cyan);font-size:0.7rem;"></i>
+          </span>
+          <p class="mb-0" style="font-size:0.85rem;color:var(--text-muted);">
+            The programme chair reviews your submission metadata.
+          </p>
+        </div>
+        <div class="d-flex align-items-start gap-3 mb-3">
+          <span class="d-flex align-items-center justify-content-center rounded-2 flex-shrink-0"
+                style="width:28px;height:28px;background:rgba(124,58,237,0.1);">
+            <i class="fa-solid fa-2" style="color:var(--accent-violet);font-size:0.7rem;"></i>
+          </span>
+          <p class="mb-0" style="font-size:0.85rem;color:var(--text-muted);">
+            SARMS runs TF-IDF matching to generate a ranked reviewer list.
+          </p>
+        </div>
+        <div class="d-flex align-items-start gap-3">
+          <span class="d-flex align-items-center justify-content-center rounded-2 flex-shrink-0"
+                style="width:28px;height:28px;background:rgba(16,185,129,0.1);">
+            <i class="fa-solid fa-3" style="color:var(--accent-emerald);font-size:0.7rem;"></i>
+          </span>
+          <p class="mb-0" style="font-size:0.85rem;color:var(--text-muted);">
+            A reviewer is confirmed and assigned to your article.
+          </p>
+        </div>
+      </div>
+
+      <div class="d-flex gap-3 justify-content-center">
+        <a href="/submit" class="btn btn-sm rounded-pill px-4 fw-semibold"
+           style="border:1.5px solid var(--border-subtle);
+                  color:var(--text-muted);font-size:0.88rem;">
+          <i class="fa-solid fa-plus me-1"></i> Submit Another
+        </a>
+        <a href="/dashboard" class="btn btn-brand btn-sm px-4">
+          <i class="fa-solid fa-gauge me-1"></i> Back to Dashboard
+        </a>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<style>
+  @keyframes popIn {
+    0%   { transform: scale(0.5); opacity: 0; }
+    100% { transform: scale(1);   opacity: 1; }
+  }
+</style>
+
+{% endblock %}

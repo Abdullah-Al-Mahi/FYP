@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+{% block content %}
+
+<div class="page-header mt-4">
+  <div>
+    <p class="section-eyebrow mb-1">Admin</p>
+    <h2 class="fw-bold mb-0">Audit Log</h2>
+  </div>
+  <div class="d-flex gap-2">
+    <a href="/admin/report" class="btn btn-sm rounded-pill px-4 fw-semibold"
+       style="background:rgba(16,185,129,0.1);color:var(--accent-emerald);font-size:0.85rem;">
+      <i class="fa-solid fa-file-csv me-1"></i> Export CSV
+    </a>
+    <a href="/admin/dashboard" class="btn btn-sm rounded-pill px-4 fw-semibold"
+       style="border:1.5px solid var(--border-subtle);color:var(--text-muted);font-size:0.85rem;">
+      <i class="fa-solid fa-chevron-left me-1"></i> Dashboard
+    </a>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm mb-4">
+  <div class="card-body p-3">
+    <form method="GET" action="/admin/audit" class="row align-items-end g-3">
+      <div class="col-md-4">
+        <label class="form-label">Filter by Action</label>
+        <select name="action_filter" class="form-select form-select-sm">
+          <option value="">All Actions</option>
+          <option value="matching" {{ 'selected' if action_filter == 'matching' }}>Matching Run</option>
+          <option value="confirm"  {{ 'selected' if action_filter == 'confirm'  }}>Confirmed</option>
+          <option value="override" {{ 'selected' if action_filter == 'override' }}>Override</option>
+          <option value="profile-update" {{ 'selected' if action_filter == 'profile-update' }}>Profile Update</option>
+        </select>
+      </div>
+      <div class="col-md-4">
+        <label class="form-label">Search by Article / User</label>
+        <input type="text" name="search" class="form-control form-control-sm"
+               placeholder="Type to search…" value="{{ search | default('') }}">
+      </div>
+      <div class="col-md-4 d-flex gap-2">
+        <button type="submit" class="btn btn-sm btn-brand px-4">
+          <i class="fa-solid fa-magnifying-glass me-1"></i> Filter
+        </button>
+        <a href="/admin/audit" class="btn btn-sm rounded-pill px-3"
+           style="border:1.5px solid var(--border-subtle);color:var(--text-muted);">Reset</a>
+      </div>
+    </form>
+  </div>
+</div>
+
+<div class="card border-0 shadow-sm">
+  <div class="card-header bg-white border-bottom d-flex align-items-center justify-content-between py-3 px-4">
+    <h6 class="mb-0 fw-bold" style="font-family:'Sora',sans-serif;">
+      <i class="fa-solid fa-scroll me-2" style="color:var(--accent-cyan);"></i>
+      Activity Log
+      <span class="ms-2 score-badge role-badge-reviewer">{{ logs|length if logs else 0 }} entries</span>
+    </h6>
+  </div>
+  <div class="card-body p-0">
+    {% if logs %}
+      <table class="sarms-table">
+        <thead>
+          <tr><th>#</th><th>Timestamp</th><th>Action</th><th>Article</th><th>Reviewer</th><th>Performed By</th><th>Score</th></tr>
+        </thead>
+        <tbody>
+          {% for log in logs %}
+          <tr>
+            <td style="color:var(--text-light);font-size:0.8rem;">{{ log.id }}</td>
+            <td style="font-size:0.82rem;color:var(--text-muted);white-space:nowrap;">{{ log.timestamp }}</td>
+            <td>
+              {% if log.action == 'confirm' %}
+                <span class="score-badge score-high"><i class="fa-solid fa-check me-1"></i>Confirmed</span>
+              {% elif log.action == 'override' %}
+                <span class="score-badge score-medium"><i class="fa-solid fa-pen-to-square me-1"></i>Override</span>
+              {% elif log.action == 'matching' %}
+                <span class="score-badge role-badge-reviewer"><i class="fa-solid fa-wand-magic-sparkles me-1"></i>Match Run</span>
+              {% else %}
+                <span class="score-badge role-badge-admin">{{ log.action }}</span>
+              {% endif %}
+            </td>
+            <td style="font-size:0.85rem;color:var(--primary-navy);max-width:200px;">
+              {{ log.article_title[:45] if log.article_title else '—' }}{% if log.article_title and log.article_title|length > 45 %}…{% endif %}
+            </td>
+            <td style="font-size:0.85rem;color:var(--text-muted);">{{ log.reviewer_name if log.reviewer_name else '—' }}</td>
+            <td style="font-size:0.85rem;color:var(--text-muted);">{{ log.performed_by }}</td>
+            <td>
+              {% if log.similarity_score %}
+                <span class="score-badge {% if log.similarity_score >= 0.5 %}score-high{% elif log.similarity_score >= 0.25 %}score-medium{% else %}score-low{% endif %}">
+                  {{ "%.3f"|format(log.similarity_score) }}
+                </span>
+              {% else %}
+                <span style="color:var(--text-light);">—</span>
+              {% endif %}
+            </td>
+          </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+    {% else %}
+      <div class="text-center py-5">
+        <i class="fa-solid fa-scroll fa-2x mb-3" style="color:var(--text-light);"></i>
+        <p class="fw-semibold mb-1" style="color:var(--text-muted);">No audit entries yet.</p>
+      </div>
+    {% endif %}
+  </div>
+</div>
+
+{% endblock %}
