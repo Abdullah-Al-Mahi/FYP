@@ -788,14 +788,32 @@ def download_report():
     finally:
         conn.close()
 
-    headers = ["Article Title", "Keywords", "Assigned Reviewer",
-               "Similarity Score", "Status", "Assigned On"]
+
+    headers = [
+        "Article Title",
+        "Keywords",
+        "Assigned Reviewer",
+        "Relevance Score (%)",
+        "Status",
+        "Assigned On"
+    ]
+
     data = [
-        [row["title"] or "", row["keywords"] or "", row["reviewer"] or "",
-         f'{row["similarity_score"]:.4f}' if row["similarity_score"] is not None else "",
-         row["status"] or "", row["assigned_on"] or ""]
+        [
+            row["title"] or "",
+            row["keywords"] or "",
+            row["reviewer"] or "",
+            (
+                f'{row["similarity_score"] * 100:.1f}%'
+                if row["similarity_score"] is not None
+                else ""
+            ),
+            row["status"] or "",
+            row["assigned_on"] or ""
+        ]
         for row in rows
     ]
+
 
     if fmt == "csv":
         output = io.StringIO()

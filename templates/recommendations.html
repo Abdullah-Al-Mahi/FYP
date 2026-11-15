@@ -1,178 +1,495 @@
+
 {% extends "base.html" %}
 {% block content %}
 
+<!-- ================= PAGE HEADER ================= -->
 <div class="page-header mt-4">
-  <div>
-    <p class="section-eyebrow mb-1">Matching Results</p>
-    <h2 class="fw-bold mb-0">Reviewer Recommendations</h2>
-  </div>
-  <a href="/admin/dashboard" class="btn btn-sm rounded-pill px-4 fw-semibold"
-     style="border:1.5px solid var(--border-subtle);color:var(--text-muted);font-size:0.85rem;">
-    <i class="fa-solid fa-chevron-left me-1"></i> Dashboard
-  </a>
+    <div>
+        <p class="section-eyebrow mb-1">Matching Results</p>
+        <h2 class="fw-bold mb-0">Reviewer Recommendations</h2>
+    </div>
+
+    <a href="/admin/dashboard"
+       class="btn btn-sm rounded-pill px-4 fw-semibold"
+       style="border:1.5px solid var(--border-subtle);
+              color:var(--text-muted);
+              font-size:0.85rem;">
+        <i class="fa-solid fa-chevron-left me-1"></i>
+        Dashboard
+    </a>
 </div>
 
+
+<!-- ================= ARTICLE INFORMATION ================= -->
 <div class="card border-0 shadow-sm mb-4"
-     style="border-left: 4px solid var(--accent-cyan) !important;">
-  <div class="card-body p-4">
-    <div class="d-flex align-items-start gap-3">
-      <span class="d-flex align-items-center justify-content-center rounded-2 flex-shrink-0"
-            style="width:44px;height:44px;background:rgba(6,182,212,0.1);">
-        <i class="fa-solid fa-file-lines" style="color:var(--accent-cyan);font-size:1.1rem;"></i>
-      </span>
-      <div class="flex-grow-1">
-        <h5 class="fw-bold mb-1" style="color:var(--primary-navy);">{{ article.title }}</h5>
-        <p class="mb-2" style="font-size:0.88rem;color:var(--text-muted);line-height:1.6;">
-          {{ article.abstract[:300] }}{% if article.abstract|length > 300 %}…{% endif %}
-        </p>
-        <div style="font-size:0.8rem;color:var(--text-light);">
-          <i class="fa-solid fa-tags me-1"></i>{{ article.keywords }}
+     style="border-left:4px solid var(--accent-cyan) !important;">
+
+    <div class="card-body p-4">
+        <div class="d-flex align-items-start gap-3">
+
+            <span class="d-flex align-items-center justify-content-center
+                         rounded-2 flex-shrink-0"
+                  style="width:44px;
+                         height:44px;
+                         background:rgba(7,138,104,0.10);">
+
+                <i class="fa-solid fa-file-lines"
+                   style="color:var(--accent-cyan);
+                          font-size:1.1rem;"></i>
+            </span>
+
+            <div class="flex-grow-1">
+
+                <h5 class="fw-bold mb-1"
+                    style="color:var(--primary-navy);">
+                    {{ article.title }}
+                </h5>
+
+                <p class="mb-2"
+                   style="font-size:0.88rem;
+                          color:var(--text-muted);
+                          line-height:1.6;">
+
+                    {{ article.abstract[:300] }}
+                    {% if article.abstract|length > 300 %}
+                        …
+                    {% endif %}
+                </p>
+
+                <div class="mt-3">
+                    <div class="sarms-match-meta mb-2"><i class="fa-solid fa-tags me-1"></i>Article keywords</div>
+                    <div class="d-flex flex-wrap gap-2">
+                        {% for keyword in article.keywords.split(',') %}
+                            {% if keyword.strip() %}<span class="sarms-keyword-chip">{{ keyword.strip() }}</span>{% endif %}
+                        {% endfor %}
+                    </div>
+                </div>
+                <details class="sarms-article-details">
+                    <summary>Read full article abstract</summary>
+                    <p>{{ article.abstract }}</p>
+                </details>
+
+            </div>
+
+            <!-- Threshold as percentage -->
+            <div class="text-end flex-shrink-0">
+
+                <div style="font-size:0.75rem;
+                            color:var(--text-muted);">
+                    Threshold
+                </div>
+
+                <div style="font-family:'Sora',sans-serif;
+                            font-size:1.4rem;
+                            font-weight:800;
+                            color:var(--accent-violet);">
+
+                    {{ "%.0f"|format(threshold * 100) }}%
+                </div>
+
+            </div>
         </div>
-      </div>
-      <div class="text-end flex-shrink-0">
-        <div style="font-size:0.75rem;color:var(--text-muted);">Threshold</div>
-        <div style="font-family:'Sora',sans-serif;font-size:1.4rem;font-weight:800;color:var(--accent-violet);">
-          {{ "%.2f"|format(threshold) }}
-        </div>
-      </div>
     </div>
-  </div>
 </div>
+
 
 {% if results %}
 
-  <div class="d-flex align-items-center justify-content-between mb-3">
-    <p class="mb-0" style="font-size:0.88rem;color:var(--text-muted);">
-      <strong style="color:var(--primary-navy);">{{ results|length }}</strong>
-      reviewer{{ 's' if results|length != 1 }} above threshold — ranked by similarity score
+<!-- ================= MATCHING SUMMARY ================= -->
+<div class="sarms-match-overview mb-3 d-flex flex-wrap align-items-center justify-content-between gap-3">
+  <div>
+    <div class="sarms-match-meta mb-1">Matching overview</div>
+    <div class="fw-semibold" style="color:var(--primary-navy)">
+      {{ results|length }} reviewer{{ 's' if results|length != 1 }} qualify at the current threshold
+    </div>
+    <div style="font-size:.8rem;color:var(--text-muted)">Ranked using the current hybrid TF-IDF relevance score.</div>
+  </div>
+  <div class="sarms-match-meta">Threshold · {{ "%.0f"|format(threshold * 100) }}%</div>
+</div>
+<div class="d-flex align-items-center
+            justify-content-between flex-wrap gap-2 mb-3">
+
+    <p class="mb-0"
+       style="font-size:0.88rem;
+              color:var(--text-muted);">
+
+        <strong style="color:var(--primary-navy);">
+            {{ results|length }}
+        </strong>
+
+        reviewer{{ 's' if results|length != 1 }}
+        above threshold — ranked by relevance score
     </p>
+
     <span class="score-badge role-badge-admin">
-      <i class="fa-solid fa-wand-magic-sparkles me-1"></i> TF-IDF Match
+        <i class="fa-solid fa-wand-magic-sparkles me-1"></i>
+        Hybrid TF-IDF Match
     </span>
-  </div>
 
-  <div class="row g-3 mb-4">
+</div>
+
+
+<!-- ================= REVIEWER RECOMMENDATIONS ================= -->
+<div class="row g-3 mb-4">
+
     {% for r in results %}
-    <div class="col-12 fade-up" style="animation-delay: {{ loop.index0 * 0.08 }}s;">
-      <div class="card border-0 shadow-sm"
-           style="border-left: 3px solid {% if r.score >= 0.5 %}var(--accent-emerald){% elif r.score >= 0.25 %}var(--accent-amber){% else %}#f87171{% endif %} !important;">
-        <div class="card-body p-4">
-          <div class="row align-items-center g-3">
-            <div class="col-md-1 text-center">
-              <div style="font-family:'Sora',sans-serif;font-size:1.6rem;font-weight:800;color:var(--primary-navy);opacity:0.15;">#{{ loop.index }}</div>
-            </div>
-            <div class="col-md-4">
-              <div class="fw-bold" style="color:var(--primary-navy);font-size:1rem;">{{ r.name }}</div>
-              <div style="font-size:0.8rem;color:var(--text-muted);">
-                <i class="fa-solid fa-microscope me-1"></i>
-                {{ r.research_areas[:60] if r.research_areas else 'No research areas listed' }}{% if r.research_areas and r.research_areas|length > 60 %}…{% endif %}
-              </div>
-            </div>
-            <div class="col-md-4">
-              <div class="d-flex align-items-center gap-2 mb-1">
-                <span style="font-size:0.75rem;color:var(--text-muted);">Similarity</span>
-                <span class="score-badge {% if r.score >= 0.5 %}score-high{% elif r.score >= 0.25 %}score-medium{% else %}score-low{% endif %}">
-                  {{ "%.4f"|format(r.score) }}
-                </span>
-              </div>
-              <div class="sarms-progress">
-                <div class="sarms-progress-bar"
-                     style="width:{{ (r.score * 100)|round(1) }}%;background:{% if r.score >= 0.5 %}#10b981{% elif r.score >= 0.25 %}#f59e0b{% else %}#f87171{% endif %};">
+
+    <div class="col-12 fade-up"
+         style="animation-delay:{{ loop.index0 * 0.08 }}s;">
+
+        <div class="card border-0 shadow-sm sarms-match-card">
+
+            <div class="card-body p-4">
+
+                <div class="row align-items-center g-3">
+
+                    <!-- Ranking -->
+                    <div class="col-md-1 text-center">
+
+                        <div class="sarms-rank-number">
+
+                            #{{ loop.index }}
+                        </div>
+
+                    </div>
+
+
+                    <!-- Reviewer Details -->
+                    <div class="col-md-4">
+
+                        <div class="fw-bold"
+                             style="color:var(--primary-navy);
+                                    font-size:1rem;">
+
+                            {{ r.name }}
+                        </div>
+
+                        <div style="font-size:0.8rem;
+                                    color:var(--text-muted);">
+
+                            <i class="fa-solid fa-microscope me-1"></i>
+
+                            {{ r.research_areas[:60] if r.research_areas else 'No research areas listed' }}
+
+                            {% if r.research_areas and r.research_areas|length > 60 %}
+                                …
+                            {% endif %}
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Reviewer expertise is provided directly by the profile,
+                         not claimed as an algorithmic explanation. -->
+                                        <!-- Relevance Score -->
+                    <div class="col-md-4">
+
+                        <div class="d-flex align-items-center gap-2 mb-1">
+
+                            <span style="font-size:0.75rem;
+                                         color:var(--text-muted);">
+
+                                Relevance Score
+                            </span>
+
+                            <span class="score-badge
+                                {% if r.score >= 0.5 %}
+                                    score-high
+                                {% elif r.score >= 0.25 %}
+                                    score-medium
+                                {% else %}
+                                    score-low
+                                {% endif %}">
+
+                                {{ "%.1f"|format(r.score * 100) }}%
+                            </span>
+
+                        </div>
+
+
+                        <!-- Matching Progress Bar -->
+                        <div class="sarms-progress">
+
+                            <div class="sarms-progress-bar"
+                                 role="progressbar"
+                                 aria-label="Reviewer relevance score"
+                                 aria-valuenow="{{ (r.score * 100)|round(1) }}"
+                                 aria-valuemin="0"
+                                 aria-valuemax="100"
+                                 style="width:{{ (r.score * 100)|round(1) }}%;">
+                            </div>
+
+                        </div>
+
+                    </div>
+
+
+                    <!-- Action Buttons -->
+                    <div class="col-md-3 d-flex gap-2 justify-content-md-end">
+
+                        <!-- Confirm -->
+                        <form method="POST" action="/admin/confirm">
+
+                            <input type="hidden"
+                                   name="article_id"
+                                   value="{{ article.id }}">
+
+                            <input type="hidden"
+                                   name="reviewer_id"
+                                   value="{{ r.user_id }}">
+
+                            <input type="hidden"
+                                   name="score"
+                                   value="{{ r.score }}">
+
+                            <input type="hidden"
+                                   name="action"
+                                   value="confirm">
+
+                            <button type="submit"
+                                    class="btn btn-sm rounded-pill
+                                           px-3 fw-semibold"
+                                    style="background:rgba(7,138,104,0.12);
+                                           color:#078a68;
+                                           font-size:0.82rem;">
+
+                                <i class="fa-solid fa-check me-1"></i>
+                                Confirm
+                            </button>
+
+                        </form>
+
+
+                        <!-- Override -->
+                        <button type="button"
+                                class="btn btn-sm rounded-pill px-3 fw-semibold"
+                                style="background:rgba(245,158,11,0.12);
+                                       color:#b87719;
+                                       font-size:0.82rem;"
+                                data-bs-toggle="modal"
+                                data-bs-target="#overrideModal{{ loop.index }}">
+
+                            <i class="fa-solid fa-pen-to-square me-1"></i>
+                            Override
+                        </button>
+
+                    </div>
+
                 </div>
-              </div>
             </div>
-            <div class="col-md-3 d-flex gap-2 justify-content-md-end">
-              <form method="POST" action="/admin/confirm">
-                <input type="hidden" name="article_id" value="{{ article.id }}">
-                <input type="hidden" name="reviewer_id" value="{{ r.user_id }}">
-                <input type="hidden" name="score" value="{{ r.score }}">
-                <input type="hidden" name="action" value="confirm">
-                <button type="submit" class="btn btn-sm rounded-pill px-3 fw-semibold"
-                        style="background:rgba(16,185,129,0.12);color:#059669;font-size:0.82rem;">
-                  <i class="fa-solid fa-check me-1"></i> Confirm
-                </button>
-              </form>
-              <button class="btn btn-sm rounded-pill px-3 fw-semibold"
-                      style="background:rgba(245,158,11,0.12);color:#d97706;font-size:0.82rem;"
-                      data-bs-toggle="modal"
-                      data-bs-target="#overrideModal{{ loop.index }}">
-                <i class="fa-solid fa-pen-to-square me-1"></i> Override
-              </button>
-            </div>
-          </div>
         </div>
-      </div>
     </div>
 
-    <div class="modal fade" id="overrideModal{{ loop.index }}" tabindex="-1" aria-hidden="true">
-      <div class="modal-dialog modal-dialog-centered">
-        <div class="modal-content border-0 rounded-4">
-          <div class="modal-header border-0 pb-0 px-4 pt-4">
-            <h6 class="modal-title fw-bold" style="font-family:'Sora',sans-serif;">
-              <i class="fa-solid fa-pen-to-square me-2" style="color:var(--accent-amber);"></i>Override Assignment
-            </h6>
-            <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
-          </div>
-          <form method="POST" action="/admin/confirm">
-            <div class="modal-body px-4 py-3">
-              <p style="font-size:0.88rem;color:var(--text-muted);">
-                You are overriding <strong>{{ r.name }}</strong> for <strong>{{ article.title[:50] }}…</strong>.
-              </p>
-              <input type="hidden" name="article_id" value="{{ article.id }}">
-              <input type="hidden" name="original_reviewer_id" value="{{ r.user_id }}">
-              <input type="hidden" name="action" value="override">
-              <label class="form-label mt-2">Assign Instead To</label>
-              <select name="reviewer_id" class="form-select" required>
-                <option value="" disabled selected>Select a reviewer…</option>
-                {% for rev in all_reviewers %}
-                  <option value="{{ rev.id }}">{{ rev.name }}</option>
-                {% endfor %}
-              </select>
-              <div class="mb-3 mt-3">
-                <label class="form-label">Reason for Override (optional)</label>
-                <textarea name="override_reason" class="form-control" rows="2"
-                          placeholder="e.g. Conflict of interest with recommended reviewer"></textarea>
-              </div>
+
+    <!-- ================= OVERRIDE MODAL ================= -->
+    <div class="modal fade"
+         id="overrideModal{{ loop.index }}"
+         tabindex="-1"
+         aria-labelledby="overrideTitle{{ loop.index }}"
+         aria-hidden="true">
+
+        <div class="modal-dialog modal-dialog-centered">
+
+            <div class="modal-content border-0 rounded-4">
+
+                <div class="modal-header border-0 pb-0 px-4 pt-4">
+
+                    <h6 class="modal-title fw-bold"
+                        id="overrideTitle{{ loop.index }}"
+                        style="font-family:'Sora',sans-serif;">
+
+                        <i class="fa-solid fa-pen-to-square me-2"
+                           style="color:var(--accent-amber);"></i>
+
+                        Override Assignment
+                    </h6>
+
+                    <button type="button"
+                            class="btn-close"
+                            data-bs-dismiss="modal"
+                            aria-label="Close">
+                    </button>
+
+                </div>
+
+
+                <!-- Override Form -->
+                <form method="POST" action="/admin/confirm">
+
+                    <div class="modal-body px-4 py-3">
+
+                        <p style="font-size:0.88rem;
+                                  color:var(--text-muted);">
+
+                            You are overriding
+                            <strong>{{ r.name }}</strong>
+                            for
+                            <strong>{{ article.title[:50] }}{% if article.title|length > 50 %}…{% endif %}</strong>.
+                        </p>
+
+
+                        <input type="hidden"
+                               name="article_id"
+                               value="{{ article.id }}">
+
+                        <input type="hidden"
+                               name="original_reviewer_id"
+                               value="{{ r.user_id }}">
+
+                        <input type="hidden"
+                               name="action"
+                               value="override">
+
+
+                        <label class="form-label mt-2"
+                               for="overrideReviewer{{ loop.index }}">
+
+                            Assign Instead To
+                        </label>
+
+                        <select name="reviewer_id"
+                                id="overrideReviewer{{ loop.index }}"
+                                class="form-select"
+                                required>
+
+                            <option value="" disabled selected>
+                                Select a reviewer…
+                            </option>
+
+                            {% for rev in all_reviewers %}
+
+                                {% if rev.id != r.user_id %}
+
+                                    <option value="{{ rev.id }}">
+                                        {{ rev.name }}
+                                    </option>
+
+                                {% endif %}
+
+                            {% endfor %}
+
+                        </select>
+
+
+                        <div class="mb-3 mt-3">
+
+                            <label class="form-label"
+                                   for="overrideReason{{ loop.index }}">
+
+                                Reason for Override (optional)
+                            </label>
+
+                            <textarea name="override_reason"
+                                      id="overrideReason{{ loop.index }}"
+                                      class="form-control"
+                                      rows="2"
+                                      placeholder="e.g. Conflict of interest with recommended reviewer"></textarea>
+
+                        </div>
+
+                    </div>
+
+
+                    <div class="modal-footer border-0 px-4 pb-4">
+
+                        <button type="button"
+                                class="btn btn-sm rounded-pill px-4"
+                                style="border:1.5px solid var(--border-subtle);
+                                       color:var(--text-muted);"
+                                data-bs-dismiss="modal">
+
+                            Cancel
+                        </button>
+
+                        <button type="submit"
+                                class="btn btn-sm rounded-pill px-4 fw-semibold"
+                                style="background:var(--accent-amber);
+                                       color:#fff;">
+
+                            <i class="fa-solid fa-pen-to-square me-1"></i>
+                            Confirm Override
+                        </button>
+
+                    </div>
+
+                </form>
+
             </div>
-            <div class="modal-footer border-0 px-4 pb-4">
-              <button type="button" class="btn btn-sm rounded-pill px-4"
-                      style="border:1.5px solid var(--border-subtle);color:var(--text-muted);"
-                      data-bs-dismiss="modal">Cancel</button>
-              <button type="submit" class="btn btn-sm rounded-pill px-4 fw-semibold"
-                      style="background:var(--accent-amber);color:#fff;">
-                <i class="fa-solid fa-pen-to-square me-1"></i> Confirm Override
-              </button>
-            </div>
-          </form>
         </div>
-      </div>
     </div>
+
     {% endfor %}
-  </div>
+
+</div>
+
 
 {% else %}
-  <div class="text-center py-5">
-    <div class="mb-3 mx-auto d-flex align-items-center justify-content-center rounded-3"
-         style="width:64px;height:64px;background:rgba(245,158,11,0.1);">
-      <i class="fa-solid fa-triangle-exclamation fa-2x" style="color:var(--accent-amber);"></i>
-    </div>
-    <h5 class="fw-bold mb-2">No reviewers above threshold</h5>
-    <p style="color:var(--text-muted);max-width:420px;margin:0 auto 24px;">
-      No reviewer profiles scored above <strong>{{ "%.2f"|format(threshold) }}</strong> for this article.
-    </p>
-    <div class="d-flex gap-3 justify-content-center flex-wrap">
-      <a href="/admin/dashboard" class="btn btn-sm btn-brand">Back to Dashboard</a>
-    </div>
-  </div>
-{% endif %}
-<script>
 
+<!-- ================= NO MATCHES ================= -->
+<div class="text-center py-5">
+
+    <div class="mb-3 mx-auto
+                d-flex align-items-center
+                justify-content-center rounded-3"
+         style="width:64px;
+                height:64px;
+                background:rgba(245,158,11,0.1);">
+
+        <i class="fa-solid fa-triangle-exclamation fa-2x"
+           style="color:var(--accent-amber);"></i>
+
+    </div>
+
+
+    <h5 class="fw-bold mb-2">
+        No reviewers above threshold
+    </h5>
+
+    <p style="color:var(--text-muted);
+              max-width:420px;
+              margin:0 auto 24px;">
+
+        No reviewer profiles scored above
+
+        <strong>
+            {{ "%.0f"|format(threshold * 100) }}%
+        </strong>
+
+        for this article.
+    </p>
+
+
+    <div class="d-flex gap-3 justify-content-center flex-wrap">
+
+        <a href="/admin/dashboard"
+           class="btn btn-sm btn-brand">
+
+            Back to Dashboard
+        </a>
+
+    </div>
+
+</div>
+
+{% endif %}
+
+
+<!-- ================= BOOTSTRAP MODAL FIX ================= -->
+<script>
 document.addEventListener("DOMContentLoaded", function () {
-    // Move override popups directly under the body
-    // so Bootstrap's backdrop cannot cover them.
-    document.querySelectorAll('[id^="overrideModal"]').forEach(function (modal) {
-        document.body.appendChild(modal);
-    });
+
+    // Move override modals directly under document.body
+    // so Bootstrap backdrops do not cover the dialogs.
+
+    document.querySelectorAll('[id^="overrideModal"]').forEach(
+        function (modal) {
+
+            document.body.appendChild(modal);
+
+        }
+    );
+
 });
 </script>
 

@@ -17,7 +17,7 @@
 </div>
 
 <!-- ========== KPI CARDS ========== -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 sarms-compact-stats">
 
     <div class="col-6 col-md-3">
         <div class="sarms-kpi-card text-center">
@@ -80,60 +80,78 @@
             Similarity Threshold
         </h6>
 
-        <form method="POST"
-              action="/admin/set_threshold"
-              class="row align-items-center g-3">
 
-            <div class="col-md-8">
-                <label for="thresholdRange"
-                       class="form-label mb-1">
-                    Filter out reviewers below this cosine similarity score
-                </label>
+<form method="POST"
+      action="/admin/set_threshold"
+      class="row align-items-center g-3">
 
-                <div class="d-flex align-items-center gap-3">
-                    <input type="range"
-                           name="threshold"
-                           id="thresholdRange"
-                           min="0"
-                           max="1"
-                           step="0.05"
-                           value="{{ threshold | default(0.25) }}"
-                           class="form-range flex-grow-1"
-                           oninput="document.getElementById('thresholdVal').textContent = Number(this.value).toFixed(2)">
+    <div class="col-md-8">
+        <label for="thresholdRange" class="form-label mb-2">
+            Minimum Reviewer Matching Score
+        </label>
 
-                    <span id="thresholdVal"
-                          style="font-family:'Sora',sans-serif;
-                                 font-size:1.4rem;
-                                 font-weight:800;
-                                 color:var(--accent-violet);
-                                 min-width:55px;
-                                 text-align:right;">
-                        {{ "%.2f"|format(threshold | default(0.25)) }}
-                    </span>
-                </div>
+        <div class="d-flex align-items-center gap-3">
 
-                <p class="mb-0 mt-2"
-                   style="font-size:0.78rem;
-                          color:var(--text-muted);">
-                    Higher thresholds produce fewer, more strictly
-                    filtered reviewer recommendations.
-                </p>
-            </div>
+            <input type="range"
+                   id="thresholdRange"
+                   class="form-range flex-grow-1"
+                   min="0"
+                   max="100"
+                   step="5"
+                   value="{{ (threshold | default(0.25) * 100) | round(0) | int }}"
+                   oninput="
+                       document.getElementById('thresholdVal').textContent =
+                           this.value + '%';
+                       document.getElementById('thresholdHidden').value =
+                           (Number(this.value) / 100).toFixed(2);
+                   ">
 
-            <div class="col-md-4">
-                <button type="submit"
-                        class="btn btn-brand w-100">
-                    <i class="fa-solid fa-floppy-disk me-2"></i>
-                    Save Threshold
-                </button>
-            </div>
+            <span id="thresholdVal"
+                  style="font-family:'Sora',sans-serif;
+                         font-size:1.4rem;
+                         font-weight:800;
+                         color:var(--accent-violet);
+                         min-width:70px;
+                         text-align:right;">
+                {{ (threshold | default(0.25) * 100) | round(0) | int }}%
+            </span>
+        </div>
 
-        </form>
+        <input type="hidden"
+               name="threshold"
+               id="thresholdHidden"
+               value="{{ '%.2f' | format(threshold | default(0.25)) }}">
+
+        <div class="d-flex justify-content-between mt-1"
+             style="font-family:'DM Sans',sans-serif;
+                    color:var(--text-muted);
+                    font-size:0.8rem;">
+            <span>0%</span>
+            <span>50%</span>
+            <span>100%</span>
+        </div>
+
+        <p class="mt-2 mb-0"
+           style="font-size:0.8rem;color:var(--text-muted);">
+            Higher thresholds allow fewer reviewers
+            to qualify for matching.
+        </p>
+    </div>
+
+    <div class="col-md-4">
+        <button type="submit" class="btn btn-brand w-100">
+            <i class="fa-solid fa-floppy-disk me-2"></i>
+            Save Threshold
+        </button>
+    </div>
+
+</form>
+
     </div>
 </div>
 
 <!-- ========== ARTICLE MANAGEMENT ========== -->
-<div class="card border-0 shadow-sm mb-4">
+<div class="card border-0 shadow-sm mb-4 sarms-article-workbench">
 
     <div class="card-header bg-white border-bottom
                 d-flex align-items-center
@@ -358,47 +376,10 @@
     {% endif %}
 </div>
 
-<!-- ========== QUICK ACTIONS ========== -->
+<!-- ========== REPORT DOWNLOAD ========== -->
 <div class="row g-3">
-
-    <!-- AUDIT LOG -->
-    <div class="col-md-6">
-        <a href="/admin/audit" class="text-decoration-none">
-
-            <div class="sarms-kpi-card d-flex align-items-center
-                        gap-3 p-3 admin-quick-action">
-
-                <span class="d-flex align-items-center
-                             justify-content-center rounded-2"
-                      style="width:40px;height:40px;
-                             background:rgba(6,182,212,0.1);
-                             flex-shrink:0;">
-                    <i class="fa-solid fa-scroll"
-                       style="color:var(--accent-cyan);"></i>
-                </span>
-
-                <div>
-                    <div class="fw-bold"
-                         style="font-family:'Sora',sans-serif;
-                                font-size:0.92rem;
-                                color:var(--primary-navy);">
-                        View Audit Log
-                    </div>
-
-                    <div style="font-size:0.8rem;
-                                color:var(--text-muted);">
-                        Full history of matching and override actions
-                    </div>
-                </div>
-
-                <i class="fa-solid fa-chevron-right ms-auto"
-                   style="color:var(--text-light);"></i>
-            </div>
-        </a>
-    </div>
-
     <!-- REPORT DROPDOWN -->
-    <div class="col-md-6">
+    <div class="col-12">
 
         <div class="dropdown w-100">
 
@@ -416,7 +397,7 @@
                 <span class="d-flex align-items-center
                              justify-content-center rounded-2"
                       style="width:40px;height:40px;
-                             background:rgba(16,185,129,0.1);
+                             background:rgba(7,138,104,0.11);
                              flex-shrink:0;">
                     <i class="fa-solid fa-file-arrow-down"
                        style="color:var(--accent-emerald);"></i>
@@ -459,7 +440,7 @@
                     <a class="dropdown-item rounded-2 py-2"
                        href="{{ url_for('download_report', format='word') }}">
                         <i class="fa-solid fa-file-word me-2"
-                           style="color:#2563eb;"></i>
+                           style="color:#078a68;"></i>
                         Download Word (.docx)
                     </a>
                 </li>
@@ -475,7 +456,6 @@
             </ul>
         </div>
     </div>
-
 </div>
 
 <!-- ========== PAGE-SPECIFIC STYLES ========== -->
@@ -498,8 +478,8 @@
         justify-content: center;
         padding: 3px 10px;
         border-radius: 100px;
-        background: rgba(6,182,212,0.1);
-        color: #0891b2;
+        background: rgba(7,138,104,0.10);
+        color: #078a68;
         font-family: 'Sora', sans-serif;
         font-size: 0.76rem;
         font-weight: 700;
@@ -549,14 +529,14 @@
     }
 
     .admin-match-btn {
-        background: rgba(124,58,237,0.1);
+        background: rgba(35,177,123,0.11);
         color: var(--accent-violet);
         font-size: 0.8rem;
         white-space: nowrap;
     }
 
     .admin-match-btn:hover {
-        background: rgba(124,58,237,0.18);
+        background: rgba(7,138,104,0.18);
         color: var(--accent-violet);
     }
 
@@ -582,7 +562,7 @@
 
     .admin-page-btn:hover:not(:disabled) {
         background: rgba(6,182,212,0.08);
-        color: #0891b2;
+        color: #078a68;
     }
 
     .admin-page-btn:disabled {

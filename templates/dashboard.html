@@ -38,7 +38,7 @@
 </div>
 
 <!-- ========== STATISTICS ========== -->
-<div class="row g-3 mb-4">
+<div class="row g-3 mb-4 sarms-compact-stats">
 
     <!-- ASSIGNED ARTICLES -->
     <div class="col-md-4">
@@ -52,7 +52,7 @@
                 </span>
 
                 <span class="reviewer-stat-icon"
-                      style="background:rgba(6,182,212,0.1);">
+                      style="background:rgba(7,138,104,0.10);">
                     <i class="fa-solid fa-file-lines"
                        style="color:var(--accent-cyan);"></i>
                 </span>
@@ -80,7 +80,7 @@
                 </span>
 
                 <span class="reviewer-stat-icon"
-                      style="background:rgba(16,185,129,0.1);">
+                      style="background:rgba(7,138,104,0.11);">
                     <i class="fa-solid fa-user-check"
                        style="color:var(--accent-emerald);"></i>
                 </span>
@@ -123,7 +123,7 @@
                 </span>
 
                 <span class="reviewer-stat-icon"
-                      style="background:rgba(124,58,237,0.1);">
+                      style="background:rgba(35,177,123,0.11);">
                     <i class="fa-solid fa-chart-pie"
                        style="color:var(--accent-violet);"></i>
                 </span>
@@ -233,14 +233,7 @@
             My Assigned Articles
         </h6>
 
-        <a href="{{ url_for('expertise') }}"
-           class="btn btn-sm rounded-pill px-3 fw-semibold"
-           style="background:rgba(6,182,212,0.1);
-                  color:#0891b2;
-                  font-size:0.8rem;">
-            <i class="fa-solid fa-user-pen me-1"></i>
-            Update Expertise
-        </a>
+
 
     </div>
 
@@ -292,7 +285,7 @@
                                     score-low
                                 {% endif %}">
 
-                                {{ "%.4f"|format(score) }}
+                                {{ "%.1f"|format(score * 100) }}%
                             </span>
                         </td>
 
@@ -340,11 +333,7 @@
                 for your account, it will appear here.
             </p>
 
-            <a href="{{ url_for('expertise') }}"
-               class="btn reviewer-outline-btn rounded-pill px-4 mt-2">
-                <i class="fa-solid fa-microscope me-2"></i>
-                View My Expertise
-            </a>
+
 
             {% else %}
 
@@ -354,11 +343,7 @@
                 SARMS can consider you for relevant articles.
             </p>
 
-            <a href="{{ url_for('expertise') }}"
-               class="btn btn-brand rounded-pill px-4 mt-2">
-                <i class="fa-solid fa-pen-to-square me-2"></i>
-                Complete My Expertise
-            </a>
+
 
             {% endif %}
 
@@ -369,80 +354,15 @@
     </div>
 </div>
 
-<!-- ========== QUICK ACCESS ========== -->
-<div class="row g-3 mb-2">
-
-    <div class="col-md-6">
-        <a href="{{ url_for('my_profile') }}"
-           class="text-decoration-none">
-
-            <div class="sarms-kpi-card reviewer-quick-link
-                        d-flex align-items-center gap-3 p-3">
-
-                <div class="reviewer-quick-icon"
-                     style="background:rgba(6,182,212,0.1);">
-                    <i class="fa-solid fa-circle-user"
-                       style="color:var(--accent-cyan);"></i>
-                </div>
-
-                <div class="flex-grow-1">
-                    <div class="fw-bold reviewer-quick-title">
-                        My Profile
-                    </div>
-
-                    <div class="reviewer-quick-subtitle">
-                        Update personal and academic information
-                    </div>
-                </div>
-
-                <i class="fa-solid fa-chevron-right"
-                   style="color:var(--text-light);"></i>
-
-            </div>
-        </a>
-    </div>
-
-    <div class="col-md-6">
-        <a href="{{ url_for('expertise') }}"
-           class="text-decoration-none">
-
-            <div class="sarms-kpi-card reviewer-quick-link
-                        d-flex align-items-center gap-3 p-3">
-
-                <div class="reviewer-quick-icon"
-                     style="background:rgba(124,58,237,0.1);">
-                    <i class="fa-solid fa-microscope"
-                       style="color:var(--accent-violet);"></i>
-                </div>
-
-                <div class="flex-grow-1">
-                    <div class="fw-bold reviewer-quick-title">
-                        Research Expertise
-                    </div>
-
-                    <div class="reviewer-quick-subtitle">
-                        Manage research areas, keywords and biography
-                    </div>
-                </div>
-
-                <i class="fa-solid fa-chevron-right"
-                   style="color:var(--text-light);"></i>
-
-            </div>
-        </a>
-    </div>
-
-</div>
-
 <!-- ========== PAGE-SPECIFIC STYLING ========== -->
 <style>
     .reviewer-welcome {
         background: linear-gradient(
             110deg,
-            rgba(6,182,212,0.09),
-            rgba(124,58,237,0.06)
+            rgba(7,138,104,0.09),
+            rgba(35,177,123,0.07)
         );
-        border: 1px solid rgba(6,182,212,0.15);
+        border: 1px solid rgba(7,138,104,0.15);
         border-radius: 16px;
         padding: 20px 24px;
     }
@@ -531,13 +451,13 @@
     }
 
     .reviewer-guidance-icon {
-        color: #d97706;
+        color: #b87719;
         background: rgba(245,158,11,0.12);
     }
 
     .reviewer-ready-icon {
-        color: #059669;
-        background: rgba(16,185,129,0.12);
+        color: #078a68;
+        background: rgba(7,138,104,0.12);
     }
 
     .reviewer-outline-btn {
