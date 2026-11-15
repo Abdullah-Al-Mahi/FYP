@@ -71,19 +71,21 @@ The application initializes its local SQLite schema on startup. The database its
 
 The repository contains [`evaluation_report.txt`](evaluation_report.txt), a saved experiment on a 52-article test set. In the report, the best tested average **Precision@3 is 0.4551**, while the research target is **0.70**. **The target has not been achieved** in that saved experiment. Results are dataset- and threshold-dependent; future changes should be evaluated and reported separately.
 
+
 ## Screenshots
 
 ### Admin Dashboard
 ![SARMS Admin Dashboard](docs/screenshots/admin-dashboard.png)
 
 ### Reviewer Matching
-![Reviewer Recommendations](docs/screenshots/reviewer-matching.png)
+![SARMS Reviewer Matching](docs/screenshots/reviewer-matching.png)
 
 ### Article Management
-![SARMS Reviewer's Article Management](docs/screenshots/article-management.png)
+![SARMS Article Management](docs/screenshots/article-management.png)
 
 ### Reviewer Dashboard
-![Reviewer Dashboard](docs/screenshots/reviewer-dashboard.png)
+![SARMS Reviewer Dashboard](docs/screenshots/reviewer-dashboard.png)
+
 
 ## Known limitations / next steps
 
