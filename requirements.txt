@@ -6,3 +6,5 @@ Werkzeug
 Flask-Login
 Flask-WTF
 email-validator
+python-docx
+reportlab

@@ -1,0 +1,17 @@
+SARMS — GitHub public-release checklist
+
+[ ] Back up the whole FYP folder OUTSIDE the Git repository.
+[ ] Back up FYP/database/sarms.db OUTSIDE the Git repository.
+[ ] Check historical commits for the uploaded database, credentials, and private data.
+[ ] Do not make existing repo Public while sensitive history remains accessible.
+[ ] Add .gitignore, update README.md and requirements.txt.
+[ ] Untrack database and bytecode files using git rm --cached (leaves local files in place).
+[ ] Remove duplicate/backup source files after checking active imports/template names.
+[ ] Change Flask dev secret fallback and bind/debug settings locally.
+[ ] Check local functionality, then commit and push via GitHub Desktop.
+[ ] Confirm README and repository About text, tags, and sanitized screenshots.
+[ ] If historical tracked DB contains real data, clean history with expert help or create a fresh clean repository before publication.
+[ ] Confirm university FYP publication rules.
+[ ] Only then change repository visibility to Public.
+
+NOTE: .gitignore does not erase files from previous commits. Removing a file in a new commit does not purge Git history.

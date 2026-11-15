@@ -1,0 +1,36 @@
+# Python bytecode and local caches
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Local virtual environments and secrets
+.venv/
+venv/
+env/
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+
+# Local application data (keep data on your PC)
+database/*.db
+database/*.sqlite
+database/*.sqlite3
+database/*-wal
+database/*-shm
+static/uploads/*
+!static/uploads/.gitkeep
+
+# Tooling and OS
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db
+
+# Archives and local backups
+*.zip
+*.bak
+*.backup

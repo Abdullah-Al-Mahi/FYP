@@ -23,7 +23,7 @@ from backend.matching import run_matching
 app = Flask(__name__)
 # Preserve the existing development session key by default.
 # For deployment, set SARMS_SECRET_KEY in the environment.
-app.secret_key = os.environ.get("SARMS_SECRET_KEY", "sarms_secret_key")
+app.secret_key = os.environ.get("SARMS_SECRET_KEY") or os.urandom(32)
 
 DB_PATH = "database/sarms.db"
 UPLOAD_FOLDER = "static/uploads"
@@ -913,6 +913,5 @@ def download_report():
 
 if __name__ == "__main__":
     init_db()
-    app.run(host="0.0.0.0", port=5000, debug=True)
-
+    app.run(host="127.0.0.1", port=5000, debug=False)
 #run command python app.py
