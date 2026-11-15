@@ -73,7 +73,17 @@ The repository contains [`evaluation_report.txt`](evaluation_report.txt), a save
 
 ## Screenshots
 
-Screenshots of the landing page, reviewer dashboard, admin dashboard, article management, and reviewer recommendation results will be added to `docs/screenshots/`. Screenshots should use demo data and exclude private accounts and records.
+### Admin Dashboard
+![SARMS Admin Dashboard](docs/screenshots/admin-dashboard.png)
+
+### Reviewer Matching
+![Reviewer Recommendations](docs/screenshots/reviewer-matching.png)
+
+### Article Management
+![SARMS Reviewer's Article Management](docs/screenshots/article-management.png)
+
+### Reviewer Dashboard
+![Reviewer Dashboard](docs/screenshots/reviewer-dashboard.png)
 
 ## Known limitations / next steps
 
