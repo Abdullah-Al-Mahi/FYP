@@ -1,24 +1,24 @@
 SARMS Precision@3 Evaluation Report
 ===========================================================================
 
-Database threshold: 1.00
+Database threshold: 0.00
 Articles tested: 52
 Target average P@3: 0.70
 
 THRESHOLD COMPARISON
 ---------------------------------------------------------------------------
 Threshold   Avg P@3     Passed      Full Top3     At Least 1
-0.00        0.4551      20          52            52
-0.01        0.4551      20          51            52
-0.03        0.4551      20          45            52
-0.05        0.4103      14          35            51
-0.10        0.2436      2           5             38
-0.15        0.1410      1           0             23
-0.20        0.0833      0           0             16
-0.25        0.0513      0           0             12
+0.00        0.5769      33          52            52
+0.01        0.5769      33          52            52
+0.03        0.5769      33          52            52
+0.05        0.5769      33          52            52
+0.10        0.5769      33          52            52
+0.15        0.5641      31          45            52
+0.20        0.5128      27          30            51
+0.25        0.4103      16          9             48
 
 Best tested threshold by average P@3: 0.00
-Best tested average P@3: 0.4551
+Best tested average P@3: 0.5769
 Target achieved: NO
 
 DETAILED RESULTS AT BEST TESTED THRESHOLD
@@ -26,91 +26,91 @@ DETAILED RESULTS AT BEST TESTED THRESHOLD
 
 Article: A Survey of Transformer Models for Natural Language Processing
 Expected: James Okoye, Aisha Rahman, Nadia Bouchard
-Recommended: Dr. James Okoye, Dr. Aisha Rahman, Dr. Ivan Kozlov
-Precision@3: 0.6667
+Recommended: Dr. James Okoye, Dr. Aisha Rahman, Dr. Nadia Bouchard
+Precision@3: 1.0000
 Returned reviewers: 3
 
 Article: Deep Learning for Medical Image Segmentation: A Systematic Review
 Expected: Amara Diallo, Li Wei, Sofia Petrov
-Recommended: Dr. Daniel Lee, Dr. Aisha Rahman, Dr. Amara Diallo
-Precision@3: 0.3333
+Recommended: Dr. Daniel Lee, Dr. Li Wei, Dr. Amara Diallo
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Federated Learning for Privacy-Preserving Healthcare Data Analysis
 Expected: Priya Nair, Aisha Rahman, Ivan Kozlov
-Recommended: Dr. Priya Nair, Dr. Amara Diallo, Dr. Daniel Lee
+Recommended: Dr. Priya Nair, Dr. Amara Diallo, Dr. Elena Volkova
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Intrusion Detection in IoT Networks Using Machine Learning
 Expected: Fatima Al-Zahra, Rajan Patel, Carlos Mendez
-Recommended: Dr. Sarah Ahmed, Dr. Fatima Al-Zahra, Dr. Priya Nair
-Precision@3: 0.3333
+Recommended: Dr. Sarah Ahmed, Dr. Fatima Al-Zahra, Dr. Rajan Patel
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Graph Neural Networks for Social Network Analysis and Community Detection
 Expected: Ivan Kozlov, Carlos Mendez, James Okoye
-Recommended: Dr. Ivan Kozlov, Dr. Sarah Ahmed, Dr. Fatima Al-Zahra
+Recommended: Dr. Ivan Kozlov, Dr. Sarah Ahmed, Dr. Aisha Rahman
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Explainable AI for Credit Scoring in Financial Services
 Expected: Elena Volkova, Aisha Rahman, James Okoye
-Recommended: Dr. Elena Volkova, Dr. Ahmed Hassan, Dr. Priya Nair
-Precision@3: 0.3333
+Recommended: Dr. Elena Volkova, Dr. James Okoye, Dr. Blessing Osei
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Reinforcement Learning for Autonomous Robot Navigation in Dynamic Environments
 Expected: Ahmed Hassan, Hassan Al-Rashid, Rajan Patel
-Recommended: Dr. Ahmed Hassan, Dr. Hassan Al-Rashid, Dr. Priya Nair
+Recommended: Dr. Ahmed Hassan, Dr. Hassan Al-Rashid, Dr. Elena Volkova
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Sentiment Analysis of Social Media Data Using BERT Fine-Tuning
 Expected: James Okoye, Blessing Osei, Nadia Bouchard
-Recommended: Dr. James Okoye, Dr. Ivan Kozlov, Dr. Amara Diallo
+Recommended: Dr. James Okoye, Dr. Ivan Kozlov, Dr. Aisha Rahman
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Blockchain-Based Supply Chain Transparency and Traceability System
 Expected: Omar Shaikh, Fatima Al-Zahra, Kevin Tan
-Recommended: Dr. Omar Shaikh, Dr. Rajan Patel, Dr. Elena Volkova
-Precision@3: 0.3333
+Recommended: Dr. Omar Shaikh, Dr. Priya Nair, Dr. Fatima Al-Zahra
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: A Comparative Study of Object Detection Algorithms for Autonomous Driving
 Expected: Li Wei, Hassan Al-Rashid, Ahmed Hassan
-Recommended: Dr. Hassan Al-Rashid, Dr. Li Wei, Dr. Rajan Patel
+Recommended: Dr. Hassan Al-Rashid, Dr. Li Wei, Dr. Daniel Lee
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Quantum Machine Learning for Optimisation Problems
 Expected: Mei Lin, Aisha Rahman, Carlos Mendez
-Recommended: Dr. Mei Lin, Dr. Priya Nair, Dr. Aisha Rahman
-Precision@3: 0.6667
+Recommended: Dr. Mei Lin, Dr. Ahmed Hassan, Dr. Priya Nair
+Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Speech Emotion Recognition Using Convolutional and Recurrent Neural Networks
 Expected: Li Wei, Nadia Bouchard, Yuki Tanaka
-Recommended: Dr. Nadia Bouchard, Dr. Aisha Rahman, Dr. Daniel Lee
+Recommended: Dr. Nadia Bouchard, Dr. Aisha Rahman, Dr. James Okoye
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Usability Evaluation of E-Government Portals Using the System Usability Scale
 Expected: Yuki Tanaka, Samuel Adeyemi, Elena Volkova
-Recommended: Dr. Yuki Tanaka, Dr. Samuel Adeyemi, Dr. Hassan Al-Rashid
-Precision@3: 0.6667
+Recommended: Dr. Yuki Tanaka, Dr. Blessing Osei, Dr. Nadia Bouchard
+Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Recommendation System Using Matrix Factorisation and Deep Learning
 Expected: Blessing Osei, Carlos Mendez, Ivan Kozlov
-Recommended: Dr. Blessing Osei, Dr. Ivan Kozlov, Dr. Aisha Rahman
+Recommended: Dr. Blessing Osei, Dr. James Okoye, Dr. Ivan Kozlov
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Edge Computing Architecture for Real-Time Video Analytics
 Expected: Kevin Tan, Rajan Patel, Fatima Al-Zahra
-Recommended: Dr. Kevin Tan, Dr. Li Wei, Dr. Priya Nair
+Recommended: Dr. Kevin Tan, Dr. Li Wei, Dr. Hassan Al-Rashid
 Precision@3: 0.3333
 Returned reviewers: 3
 
@@ -128,103 +128,103 @@ Returned reviewers: 3
 
 Article: Automated Code Review Using Large Language Models
 Expected: Samuel Adeyemi, James Okoye, Elena Volkova
-Recommended: Dr. Samuel Adeyemi, Dr. James Okoye, Dr. Daniel Lee
+Recommended: Dr. Samuel Adeyemi, Dr. James Okoye, Dr. Fatima Al-Zahra
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Privacy-Preserving Data Publishing Using Differential Privacy
 Expected: Priya Nair, Fatima Al-Zahra, Omar Shaikh
-Recommended: Dr. Priya Nair, Dr. Carlos Mendez, Dr. Amara Diallo
+Recommended: Dr. Priya Nair, Dr. Carlos Mendez, Dr. Elena Volkova
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Multi-Modal Learning for Visual Question Answering
 Expected: Li Wei, James Okoye, Aisha Rahman
-Recommended: Dr. Li Wei, Dr. Daniel Lee, Dr. Hassan Al-Rashid
-Precision@3: 0.3333
+Recommended: Dr. James Okoye, Dr. Li Wei, Dr. Aisha Rahman
+Precision@3: 1.0000
 Returned reviewers: 3
 
 Article: Anomaly Detection in Industrial IoT Using Autoencoders
 Expected: Rajan Patel, Carlos Mendez, Fatima Al-Zahra
-Recommended: Dr. Sarah Ahmed, Dr. Rajan Patel, Dr. Li Wei
+Recommended: Dr. Rajan Patel, Dr. Sarah Ahmed, Dr. Aisha Rahman
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Hate Speech Detection on Social Media Using Transformer Models
 Expected: James Okoye, Aisha Rahman, Nadia Bouchard
-Recommended: Dr. Ivan Kozlov, Dr. Aisha Rahman, Dr. James Okoye
+Recommended: Dr. James Okoye, Dr. Ivan Kozlov, Dr. Aisha Rahman
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Transfer Learning for Low-Resource Language Machine Translation
 Expected: James Okoye, Nadia Bouchard, Aisha Rahman
-Recommended: Dr. Aisha Rahman, Dr. Priya Nair, Dr. Sarah Ahmed
-Precision@3: 0.3333
+Recommended: Dr. James Okoye, Dr. Aisha Rahman, Dr. Elena Volkova
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Secure Multi-Party Computation for Privacy-Preserving Machine Learning
 Expected: Priya Nair, Omar Shaikh, Fatima Al-Zahra
-Recommended: Dr. Priya Nair, Dr. Ahmed Hassan, Dr. Fatima Al-Zahra
+Recommended: Dr. Priya Nair, Dr. Elena Volkova, Dr. Fatima Al-Zahra
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Real-Time Lane Detection for Autonomous Vehicles Using Deep Learning
 Expected: Hassan Al-Rashid, Li Wei, Ahmed Hassan
-Recommended: Dr. Hassan Al-Rashid, Dr. Daniel Lee, Dr. Li Wei
-Precision@3: 0.6667
+Recommended: Dr. Hassan Al-Rashid, Dr. Li Wei, Dr. Ahmed Hassan
+Precision@3: 1.0000
 Returned reviewers: 3
 
 Article: Knowledge Graph Embedding for Link Prediction and Entity Classification
 Expected: Ivan Kozlov, James Okoye, Carlos Mendez
-Recommended: Dr. Ivan Kozlov, Dr. Aisha Rahman, Dr. Carlos Mendez
+Recommended: Dr. Ivan Kozlov, Dr. James Okoye, Dr. Aisha Rahman
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Convolutional Neural Networks for EEG-Based Brain-Computer Interfaces
 Expected: Sofia Petrov, Amara Diallo, Aisha Rahman
-Recommended: Dr. Daniel Lee, Dr. Aisha Rahman, Dr. Yuki Tanaka
+Recommended: Dr. Aisha Rahman, Dr. Daniel Lee, Dr. Li Wei
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Scalable Microservices Architecture for Cloud-Native Applications
 Expected: Kevin Tan, Samuel Adeyemi, Rajan Patel
-Recommended: Dr. Kevin Tan, Dr. Samuel Adeyemi, Dr. Priya Nair
+Recommended: Dr. Kevin Tan, Dr. Rajan Patel, Dr. Carlos Mendez
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Natural Language Generation for Automated Report Writing
 Expected: James Okoye, Aisha Rahman, Blessing Osei
-Recommended: Dr. James Okoye, Dr. Amara Diallo, Dr. Daniel Lee
-Precision@3: 0.3333
+Recommended: Dr. James Okoye, Dr. Amara Diallo, Dr. Aisha Rahman
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Deep Reinforcement Learning for Stock Trading Strategy Optimisation
 Expected: Ahmed Hassan, Hassan Al-Rashid, Rajan Patel
-Recommended: Dr. Ahmed Hassan, Dr. Aisha Rahman, Dr. Daniel Lee
+Recommended: Dr. Ahmed Hassan, Dr. Aisha Rahman, Dr. Mei Lin
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Adversarial Robustness of Deep Neural Networks: Attacks and Defences
 Expected: Fatima Al-Zahra, Aisha Rahman, Elena Volkova
-Recommended: Dr. Aisha Rahman, Dr. Sarah Ahmed, Dr. Daniel Lee
-Precision@3: 0.3333
+Recommended: Dr. Aisha Rahman, Dr. Sarah Ahmed, Dr. Fatima Al-Zahra
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Automated Machine Learning for Tabular Data Classification
 Expected: Aisha Rahman, Carlos Mendez, Samuel Adeyemi
-Recommended: Dr. Aisha Rahman, Dr. Mei Lin, Dr. Priya Nair
-Precision@3: 0.3333
+Recommended: Dr. Aisha Rahman, Dr. Carlos Mendez, Dr. Elena Volkova
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Emotion Recognition from Facial Expressions Using Vision Transformers
 Expected: Li Wei, Nadia Bouchard, Yuki Tanaka
-Recommended: Dr. Li Wei, Dr. Nadia Bouchard, Dr. Carlos Mendez
-Precision@3: 0.6667
+Recommended: Dr. Li Wei, Dr. Aisha Rahman, Dr. James Okoye
+Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Cybersecurity Threat Intelligence Using NLP and Knowledge Graphs
 Expected: Fatima Al-Zahra, James Okoye, Ivan Kozlov
-Recommended: Dr. Ivan Kozlov, Dr. Sarah Ahmed, Dr. Fatima Al-Zahra
+Recommended: Dr. Sarah Ahmed, Dr. Fatima Al-Zahra, Dr. Ivan Kozlov
 Precision@3: 0.6667
 Returned reviewers: 3
 
@@ -236,25 +236,25 @@ Returned reviewers: 3
 
 Article: Fake News Detection Using Graph-Based Document Representations
 Expected: James Okoye, Ivan Kozlov, Elena Volkova
-Recommended: Dr. Ivan Kozlov, Dr. Sarah Ahmed, Dr. Fatima Al-Zahra
-Precision@3: 0.3333
+Recommended: Dr. Ivan Kozlov, Dr. James Okoye, Dr. Aisha Rahman
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Personalised Learning Path Recommendation in E-Learning Platforms
 Expected: Blessing Osei, Yuki Tanaka, James Okoye
-Recommended: Dr. Ahmed Hassan, Dr. Aisha Rahman, Dr. Priya Nair
-Precision@3: 0.0000
+Recommended: Dr. Blessing Osei, Dr. Ahmed Hassan, Dr. Aisha Rahman
+Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: 3D Point Cloud Processing for Indoor Scene Understanding
 Expected: Hassan Al-Rashid, Li Wei, Ahmed Hassan
-Recommended: Dr. Hassan Al-Rashid, Dr. Li Wei, Dr. Kevin Tan
+Recommended: Dr. Hassan Al-Rashid, Dr. Li Wei, Dr. Daniel Lee
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Automated Hyperparameter Tuning Using Bayesian Optimisation
 Expected: Aisha Rahman, Carlos Mendez, Samuel Adeyemi
-Recommended: Dr. Aisha Rahman, Dr. Sarah Ahmed, Dr. Mei Lin
+Recommended: Dr. Mei Lin, Dr. Aisha Rahman, Dr. Ahmed Hassan
 Precision@3: 0.3333
 Returned reviewers: 3
 
@@ -266,72 +266,72 @@ Returned reviewers: 3
 
 Article: Self-Supervised Learning for Visual Representation Without Labels
 Expected: Aisha Rahman, Li Wei, Ivan Kozlov
-Recommended: Dr. Daniel Lee, Dr. Hassan Al-Rashid, Dr. Li Wei
+Recommended: Dr. Li Wei, Dr. Daniel Lee, Dr. Hassan Al-Rashid
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Text-to-SQL Generation Using Pre-Trained Language Models
 Expected: James Okoye, Samuel Adeyemi, Carlos Mendez
-Recommended: Dr. James Okoye, Dr. Li Wei, Dr. Nadia Bouchard
+Recommended: Dr. James Okoye, Dr. Amara Diallo, Dr. Nadia Bouchard
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Wearable Sensor-Based Human Activity Recognition Using Deep Learning
 Expected: Rajan Patel, Amara Diallo, Aisha Rahman
-Recommended: Dr. Aisha Rahman, Dr. Daniel Lee, Dr. Sarah Ahmed
-Precision@3: 0.3333
+Recommended: Dr. Rajan Patel, Dr. Aisha Rahman, Dr. Daniel Lee
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Distributed Ledger Technology for Electronic Voting Systems
 Expected: Omar Shaikh, Fatima Al-Zahra, Kevin Tan
-Recommended: Dr. Omar Shaikh, Dr. Fatima Al-Zahra, Dr. Carlos Mendez
+Recommended: Dr. Omar Shaikh, Dr. Fatima Al-Zahra, Dr. Priya Nair
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Neural Machine Translation with Attention for Low-Resource Languages
 Expected: James Okoye, Nadia Bouchard, Aisha Rahman
-Recommended: Dr. Aisha Rahman, Dr. Sarah Ahmed, Dr. Priya Nair
-Precision@3: 0.3333
+Recommended: Dr. Aisha Rahman, Dr. James Okoye, Dr. Nadia Bouchard
+Precision@3: 1.0000
 Returned reviewers: 3
 
 Article: Privacy Risk Assessment in Smart City Data Collection Systems
 Expected: Priya Nair, Fatima Al-Zahra, Rajan Patel
-Recommended: Dr. Rajan Patel, Dr. Carlos Mendez, Dr. Priya Nair
+Recommended: Dr. Sarah Ahmed, Dr. Rajan Patel, Dr. Priya Nair
 Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Continual Learning for Neural Networks Without Catastrophic Forgetting
 Expected: Aisha Rahman, Carlos Mendez, Elena Volkova
-Recommended: Dr. Aisha Rahman, Dr. Ivan Kozlov, Dr. Ahmed Hassan
+Recommended: Dr. Ahmed Hassan, Dr. Aisha Rahman, Dr. Daniel Lee
 Precision@3: 0.3333
 Returned reviewers: 3
 
 Article: Secure Aggregation Protocols for Federated Learning
 Expected: Priya Nair, Omar Shaikh, Kevin Tan
-Recommended: Dr. Priya Nair, Dr. Ahmed Hassan, Dr. Aisha Rahman
-Precision@3: 0.3333
+Recommended: Dr. Priya Nair, Dr. Elena Volkova, Dr. Omar Shaikh
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Aspect-Based Sentiment Analysis for Product Review Mining
 Expected: James Okoye, Blessing Osei, Carlos Mendez
-Recommended: Dr. James Okoye, Dr. Amara Diallo, Dr. Carlos Mendez
-Precision@3: 0.6667
+Recommended: Dr. James Okoye, Dr. Blessing Osei, Dr. Carlos Mendez
+Precision@3: 1.0000
 Returned reviewers: 3
 
 Article: Multi-Agent Reinforcement Learning for Traffic Signal Control
 Expected: Ahmed Hassan, Hassan Al-Rashid, Rajan Patel
-Recommended: Dr. Ahmed Hassan, Dr. Priya Nair, Dr. Sarah Ahmed
-Precision@3: 0.3333
+Recommended: Dr. Ahmed Hassan, Dr. Hassan Al-Rashid, Dr. Mei Lin
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Title: Deep Learning for Medical Image Segmentation
 Expected: Amara Diallo, Li Wei, Sofia Petrov
-Recommended: Dr. Daniel Lee, Dr. Aisha Rahman, Dr. Amara Diallo
-Precision@3: 0.3333
+Recommended: Dr. Daniel Lee, Dr. Li Wei, Dr. Amara Diallo
+Precision@3: 0.6667
 Returned reviewers: 3
 
 Article: Machine Learning-Based Intrusion Detection for IoT Networks Using Random Forest and XGBoost
 Expected: Fatima Al-Zahra, Rajan Patel, Carlos Mendez
-Recommended: Dr. Sarah Ahmed, Dr. Fatima Al-Zahra, Dr. Elena Volkova
-Precision@3: 0.3333
+Recommended: Dr. Sarah Ahmed, Dr. Fatima Al-Zahra, Dr. Rajan Patel
+Precision@3: 0.6667
 Returned reviewers: 3

@@ -1,0 +1,3 @@
+# Install AFTER the project's existing requirements.txt.
+# Includes pretrained MiniLM embedding support. First use downloads model weights.
+sentence-transformers>=5.0,<7.0

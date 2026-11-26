@@ -1,0 +1,16 @@
+SARMS Matching Algorithm Comparison
+Generated using the user's FYP.zip database (52 articles; 22 eligible reviewer profiles)
+and existing evaluate.py precision_at_k and GROUND_TRUTH definitions.
+
+                           Original        Biography-free corpus TF-IDF
+Full set, 52 articles     45.51%          49.36%
+First 30 articles         47.78%          50.00%
+Remaining 22 articles     42.42%          48.48%
+Articles passing >=2/3    20/52           24/52
+Target average P@3        70.00%          Not achieved
+Best tested threshold     0.00            0.00
+
+Interpretation: exploratory comparison on the existing fixed, title-mapped
+expected-reviewer labels. Not independent or prospective validation.
+The threshold 0.00 causes score-based filtering only for zero-score profiles.
+No hard-coded reviewer mapping or evaluation labels are in matching.py.
