@@ -8,3 +8,4 @@ Flask-WTF
 email-validator
 python-docx
 reportlab
+gunicorn
